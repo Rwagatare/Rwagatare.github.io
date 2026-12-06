@@ -22,3 +22,5 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+scripts/guild-doc/out/
+scripts/guild-doc/__pycache__/

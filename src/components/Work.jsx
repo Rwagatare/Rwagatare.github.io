@@ -3,13 +3,18 @@ import { createPortal, flushSync } from 'react-dom';
 import useScrollReveal from '../hooks/useScrollReveal';
 import Eyebrow from './Eyebrow';
 import useTilt from '../hooks/useTilt';
-import { GitHubIcon, ArrowUpRight } from './Icons';
+import useSiteTheme from '../hooks/useSiteTheme';
+import { GitHubIcon, ArrowDown, ArrowUpRight } from './Icons';
 // Demos only render inside an opened project, so load them on demand.
 const WhatsAppDemo = lazy(() => import('./demos/WhatsAppDemo'));
 const BrowserDemo = lazy(() => import('./demos/BrowserDemo'));
 const PhoneGallery = lazy(() => import('./demos/PhoneGallery'));
+const GuildDemo = lazy(() => import('./demos/GuildDemo'));
 import { BridgePreview, BrowserPreview, PhonesPreview, RivetPreview } from './demos/Previews';
 import './Work.css';
+
+// Guild's card in the grid: its Today, in the site's theme.
+const GuildPreview = () => <BrowserPreview src={`/projects/guild/today-${useSiteTheme()}-800.webp`} />;
 
 const projects = [
     {
@@ -92,6 +97,30 @@ const projects = [
         ),
     },
     {
+        id: 'guild',
+        kicker: 'Now building · Mac app',
+        title: 'Guild',
+        teaser: 'A small team of AI workers on your Mac. Your crew does the work; you make the calls.',
+        cta: 'Try the app',
+        pitch: 'A Mac app for running a small team of AI workers, led by a Chief of Staff. Workers do real work and report to one Inbox, and anything risky waits for your approval. Use it below on the app’s real screens: its sidebar and buttons work. Or run the setup, or watch the 99-second film.',
+        impact: [['1 Inbox', 'for the whole team'], ['You', 'approve anything risky']],
+        stack: ['Swift', 'TypeScript', 'JavaScript', 'OpenClaw', 'Node.js'],
+        notes: [
+            'The Chief of Staff proposes work as cards, such as a new worker or a task. Nothing it proposes runs until you approve it.',
+            'Each worker gets only the tools and connections you give it. Google Drive given to Bookkeeper can be used by Bookkeeper alone.',
+            'Workers browse the web in Guild’s own browser. Watch live, or take over, click and type yourself, then hand it back.',
+            'Chief’s eyes sit either side of the MacBook notch and follow your pointer. Hover to see what needs you, or say “Hey Chief”.',
+            'It runs its own pinned engine (OpenClaw) on your Mac, in its own folder. The thinking comes from the AI you pick.',
+        ],
+        links: [
+            { label: 'Download for Mac · Coming soon', soon: true },
+            { label: 'Full-screen film', href: '/projects/guild/guild-intro.mp4', icon: 'out' },
+            { label: 'Technical overview (PDF)', href: '/projects/guild/guild-technical-overview.pdf', icon: 'file', download: 'Guild technical overview.pdf' },
+        ],
+        Preview: GuildPreview,
+        Demo: () => <GuildDemo film="/projects/guild/guild-intro.mp4" poster="/projects/guild/poster.webp" />,
+    },
+    {
         id: 'rivetfields',
         kicker: 'Now building · Co-founder',
         title: 'Rivetfields',
@@ -121,7 +150,7 @@ const transition = (update) => {
     document.startViewTransition(() => flushSync(update));
 };
 
-const LinkIcon = ({ kind }) => (kind === 'gh' ? <GitHubIcon size={15} /> : <ArrowUpRight size={13} />);
+const LinkIcon = ({ kind }) => (kind === 'gh' ? <GitHubIcon size={15} /> : kind === 'file' ? <ArrowDown size={13} /> : <ArrowUpRight size={13} />);
 
 /* ── Expanded project ─────────────────────────────── */
 
@@ -196,23 +225,16 @@ const Sheet = ({ project, onClose, onStep }) => {
                             <div className="work-intro">
                                 <span className="work-kicker">{project.kicker}</span>
                                 <h3 id="sheet-title" className="work-title">{project.title}</h3>
-                                <p className="work-pitch">{project.pitch}</p>
-                                <div className="work-links">
-                                    {project.links.map((l) => (
-                                        <a key={l.href} href={l.href} className="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
-                                            <LinkIcon kind={l.icon} /> {l.label}
-                                        </a>
-                                    ))}
-                                </div>
                             </div>
-                            <dl className="work-impact">
-                                {project.impact.map(([v, k]) => (
-                                    <div key={k}>
-                                        <dt>{k}</dt>
-                                        <dd>{v}</dd>
-                                    </div>
-                                ))}
-                            </dl>
+                            <div className="work-links">
+                                {project.links.map((l) => (l.soon ? (
+                                    <span key={l.label} className="btn btn-secondary btn-sm is-soon" aria-disabled="true">{l.label}</span>
+                                ) : (
+                                    <a key={l.href} href={l.href} className="btn btn-secondary btn-sm" {...(l.download ? { download: l.download } : { target: '_blank', rel: 'noopener noreferrer' })}>
+                                        <LinkIcon kind={l.icon} /> {l.label}
+                                    </a>
+                                )))}
+                            </div>
                         </header>
 
                         <div className="work-stage surface">
@@ -221,12 +243,24 @@ const Sheet = ({ project, onClose, onStep }) => {
                             </Suspense>
                         </div>
 
+                        <p className="work-pitch">{project.pitch}</p>
+
                         <div className="work-foot">
                             <ul className="work-notes">
                                 {project.notes.map((n) => <li key={n}>{n}</li>)}
                             </ul>
-                            <div className="work-stack">
-                                {project.stack.map((s) => <span key={s} className="chip">{s}</span>)}
+                            <div className="work-side">
+                                <dl className="work-impact">
+                                    {project.impact.map(([v, k]) => (
+                                        <div key={k}>
+                                            <dt>{k}</dt>
+                                            <dd>{v}</dd>
+                                        </div>
+                                    ))}
+                                </dl>
+                                <div className="work-stack">
+                                    {project.stack.map((s) => <span key={s} className="chip">{s}</span>)}
+                                </div>
                             </div>
                         </div>
 
