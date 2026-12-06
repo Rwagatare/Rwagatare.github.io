@@ -40,6 +40,17 @@
   opacity: 1;
 }
 
+/* A section's screens, under the window. */
+.mframe-tabs {
+  max-width: calc(100% - 24px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.mframe-tabs button {
+  white-space: nowrap;
+}
+
 /* Only the chosen section shows its line, so ten sections fit beside the window. */
 .mgal-item {
   padding: 9px 14px;
@@ -89,5 +100,20 @@
 
   .mgal-item span {
     display: block;
+  }
+}
+
+/* On a phone a section's screens wrap two to a row, so every tab is in view. */
+@media (max-width: 640px) {
+  .mframe-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: calc(100% - 24px);
+    overflow: visible;
+  }
+
+  .mframe-tabs button {
+    min-width: 0;
+    white-space: normal;
   }
 }
