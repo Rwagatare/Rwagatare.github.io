@@ -424,7 +424,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 32px;
   align-items: end;
-  margin-bottom: 28px;
+  margin-bottom: 22px;
 }
 
 .work-kicker {
@@ -449,7 +449,7 @@
 }
 
 .work-pitch {
-  margin-top: 14px;
+  margin-top: 28px;
   max-width: 60ch;
   font-size: clamp(17px, 0.3vw + 16px, 19px);
   line-height: 1.5;
@@ -459,8 +459,8 @@
 .work-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 8px;
-  margin-top: 20px;
 }
 
 .work-impact {
@@ -528,6 +528,16 @@
   background: var(--accent);
 }
 
+.work-side {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+}
+
+.work-side .work-impact {
+  justify-content: flex-end;
+}
+
 .work-stack {
   display: flex;
   flex-wrap: wrap;
@@ -564,7 +574,32 @@
   transform: translateY(-2px);
 }
 
+/* A demo fits the screen's height on a laptop, so it is all in view when a project opens:
+   the room left under the header, less the stage's padding and each demo's own bars. */
+@media (min-width: 901px) {
+  .work-stage > .bframe:not(.gdemo) {
+    width: min(100%, calc((100dvh - 436px) * 1.6));
+    margin-inline: auto;
+  }
+
+  .work-stage .pframe {
+    width: min(280px, calc((100dvh - 346px) * 390 / 844));
+  }
+
+  .work-stage .wa-phone {
+    height: clamp(420px, calc(100dvh - 346px), 540px);
+  }
+}
+
 @media (max-width: 900px) {
+  .work-links {
+    justify-content: flex-start;
+  }
+
+  .work-side .work-impact {
+    justify-content: flex-start;
+  }
+
   .work-head {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;

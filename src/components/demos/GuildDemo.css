@@ -1,0 +1,204 @@
+/* ── Guild, used like the app: its real screens, its own buttons ── */
+
+/* As wide as fits the screen's height, so the window, its bar and the tabs are all in view. */
+.gdemo {
+  width: min(100%, calc((100dvh - 426px) * 1240 / 800));
+  margin-inline: auto;
+}
+
+.gdemo-title {
+  flex: 1;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--label-2);
+}
+
+/* The views, at the title bar's right: the app, its setup, the film. */
+.gdemo-tabs {
+  display: flex;
+  flex: none;
+}
+
+.gdemo-tabs button {
+  height: 28px;
+  padding: 0 12px;
+  font-size: 11px;
+}
+
+.gdemo-view {
+  position: relative;
+  aspect-ratio: 1240 / 800; /* the app's own window, so a screen is never cropped */
+  overflow: hidden;
+  background: var(--bg-2);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gdemo-view img,
+.gdemo-view video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gdemo-view img {
+  animation: gdemo-in 220ms var(--ease-std);
+}
+
+.gdemo-view video {
+  object-fit: contain;
+  background: #060b18;
+}
+
+/* A real button of the app: quiet until pointed at; the screen's main one breathes softly. */
+.gdemo-hot {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  transition: box-shadow var(--dur-fast) var(--ease-std), background-color var(--dur-fast) var(--ease-std);
+}
+
+.gdemo-hot:hover,
+.gdemo-hot:focus-visible {
+  outline: none;
+  background: var(--glass-tint);
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+
+.gdemo-hot.is-next {
+  animation: gdemo-breathe 2.4s var(--ease-std) infinite;
+}
+
+.gdemo-hot.is-next:hover {
+  animation: none;
+}
+
+/* Where you are, in one bar of a fixed height, so the window never moves as the line changes. */
+.gdemo-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 60px;
+  padding: 0 14px 0 16px;
+  border-top: 1px solid var(--separator);
+  background: var(--surface-3);
+}
+
+.gdemo-where {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.gdemo-say {
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--label-2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gdemo-back {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 12px 0 8px;
+  border-radius: var(--r-pill);
+  background: var(--fill);
+  color: var(--label);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.gdemo-back:hover:not(:disabled) {
+  background: var(--fill-2);
+}
+
+.gdemo-back:disabled {
+  opacity: 0.4;
+}
+
+/* The app's places, for fingers: only where its own sidebar is too small to tap. */
+.gdemo-places {
+  display: none;
+}
+
+@keyframes gdemo-in {
+  from { opacity: 0.6; }
+}
+
+@keyframes gdemo-breathe {
+  0%, 100% { box-shadow: 0 0 0 1.5px transparent; background: transparent; }
+  50% { box-shadow: 0 0 0 1.5px var(--accent); background: var(--glass-tint); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gdemo-view img { animation: none; }
+  .gdemo-hot.is-next { animation: none; box-shadow: 0 0 0 1.5px var(--accent); }
+}
+
+@media (max-width: 640px) {
+  .gdemo {
+    width: 100%;
+  }
+
+  .gdemo-title {
+    display: none;
+  }
+
+  .gdemo-tabs {
+    margin-left: auto;
+  }
+
+  .gdemo-tabs button {
+    padding: 0 9px;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+
+  .gdemo-bar {
+    height: 102px; /* three lines of the description, so nothing below moves */
+    padding: 0 12px;
+  }
+
+  .gdemo-say {
+    display: -webkit-box;
+    height: calc(3 * 1.35em);
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .gdemo-places {
+    display: flex;
+    gap: 6px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .gdemo-places button {
+    flex: none;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: var(--r-pill);
+    background: var(--fill-2);
+    color: var(--label-2);
+    font-size: 13px;
+  }
+
+  .gdemo-places button[aria-pressed="true"] {
+    background: var(--fill);
+    color: var(--label);
+  }
+}

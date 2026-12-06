@@ -9,7 +9,7 @@ import { GitHubIcon, ArrowUpRight } from './Icons';
 const WhatsAppDemo = lazy(() => import('./demos/WhatsAppDemo'));
 const BrowserDemo = lazy(() => import('./demos/BrowserDemo'));
 const PhoneGallery = lazy(() => import('./demos/PhoneGallery'));
-const MacGallery = lazy(() => import('./demos/MacGallery'));
+const GuildDemo = lazy(() => import('./demos/GuildDemo'));
 import { BridgePreview, BrowserPreview, PhonesPreview, RivetPreview } from './demos/Previews';
 import './Work.css';
 
@@ -101,8 +101,8 @@ const projects = [
         kicker: 'Now building · Mac app',
         title: 'Guild',
         teaser: 'A small team of AI workers on your Mac. Your crew does the work; you make the calls.',
-        cta: 'Tour the app',
-        pitch: 'A Mac app for running a small team of AI workers, led by a Chief of Staff. Workers do real work and report to one Inbox, and anything risky waits for your approval. Tour each part of the app below, or watch the 99-second film.',
+        cta: 'Try the app',
+        pitch: 'A Mac app for running a small team of AI workers, led by a Chief of Staff. Workers do real work and report to one Inbox, and anything risky waits for your approval. Use it below on the app’s real screens: its sidebar and buttons work. Or run the setup, or watch the 99-second film.',
         impact: [['1 Inbox', 'for the whole team'], ['You', 'approve anything risky']],
         stack: ['Swift', 'TypeScript', 'JavaScript', 'OpenClaw', 'Node.js'],
         notes: [
@@ -117,50 +117,7 @@ const projects = [
             { label: 'Full-screen film', href: '/projects/guild/guild-intro.mp4', icon: 'out' },
         ],
         Preview: GuildPreview,
-        Demo: () => (
-            <MacGallery
-                title="Guild"
-                base="/projects/guild/screens/"
-                note="Sample team and data, in the app’s own Guild theme."
-                film={{ label: 'The film', caption: 'Guild in 99 seconds.', src: '/projects/guild/guild-intro.mp4', poster: '/projects/guild/poster.webp', alt: 'Guild’s 99-second intro film' }}
-                sections={[
-                    { label: 'Today', shots: [
-                        { label: 'Today', src: 'today', alt: 'Guild Today: an expense approval on the desk, the team right now, and the week’s task runs', caption: 'What needs you first, who is working, and your team’s week.' },
-                    ] },
-                    { label: 'Inbox', shots: [
-                        { label: 'Needs you', src: 'inbox', alt: 'Guild Inbox: Bookkeeper asks to approve an $84.20 receipt, with Approve and Deny buttons', caption: 'Workers ask before anything risky. Approve, deny or reply.' },
-                        { label: 'Approved', src: 'inbox-approved', alt: 'The expense check marked Approved in the Inbox', caption: 'Your answer goes straight back to the worker.' },
-                        { label: 'Morning brief', src: 'brief', alt: 'Chief of Staff’s morning brief open in the Inbox', caption: 'Every morning, Chief sums up the night and what is waiting for you.' },
-                    ] },
-                    { label: 'Workers', shots: [
-                        { label: 'Your team', src: 'workers', alt: 'Guild Workers page with Bookkeeper and Clerk', caption: 'Your team at a glance. Click a face to see what that worker can do.' },
-                        { label: 'Add a worker', src: 'add-worker', alt: 'Add a worker: a name, a one-line job and a model', caption: 'Create a worker with a name and a one-line job, or ask Chief.' },
-                        { label: 'A worker', src: 'worker', alt: 'Bookkeeper’s page: model, instructions and tool switches for files, the web, a browser and commands', caption: 'Each worker gets only the tools you switch on.' },
-                        { label: 'Give a task', src: 'give', alt: 'Giving Bookkeeper a task: now, tonight, every weekday at 9:00 or a time you pick', caption: 'Hand over a task now, tonight or on a schedule.' },
-                    ] },
-                    { label: 'Connections', shots: [
-                        { label: 'All', src: 'connections', alt: 'Guild Connections: Gmail, Google Calendar, Google Drive and QuickBooks', caption: 'Apps like Gmail, Google Drive and QuickBooks, each given to the workers you choose.' },
-                        { label: 'Google Drive', src: 'drive', alt: 'The Google Drive sheet: what it lets a worker do, and that only Bookkeeper has it', caption: 'Give Drive to Bookkeeper, and only Bookkeeper can use it.' },
-                    ] },
-                    { label: 'Chief of Staff', shots: [
-                        { label: 'Proposes', src: 'chief', alt: 'Chief of Staff proposes a new worker, Clerk, as a card to approve', caption: 'Ask Chief for help. It proposes a worker, and nothing is created until you approve.' },
-                        { label: 'Approved', src: 'chief-approved', alt: 'Chief’s proposal approved: Clerk is created', caption: 'One click, and Clerk joins the team.' },
-                    ] },
-                    { label: 'Worker chats', shots: [
-                        { label: 'Watch', src: 'watch', alt: 'Clerk browsing a supplier price list in Guild’s own browser, beside its chat', caption: 'Workers browse in Guild’s own browser, and you can watch live.' },
-                        { label: 'Take over', src: 'take-over', alt: 'Taking over Clerk’s browser, with Hand back to Clerk', caption: 'Take over to click and type yourself, then hand it back.' },
-                    ] },
-                    { label: 'Settings', shots: [
-                        { label: 'Appearance', src: 'looks', alt: 'Settings, Appearance: light or dark mode, colour themes and fonts', caption: 'Light or dark, with colour themes and fonts to make it yours.' },
-                    ] },
-                    { label: 'Setup', shots: [
-                        { label: 'Welcome', src: 'setup-welcome', alt: 'Guild setup: Hello. Let’s set up your team.', caption: 'Chief says hello. Setting up takes about a minute.' },
-                        { label: 'Pick your AI', src: 'setup-pick', alt: 'Which AI should your team think with: ChatGPT, Claude, Gemini, Grok, OpenRouter and more', caption: 'Use the AI you already have: ChatGPT, Claude, Gemini and more.' },
-                        { label: 'Ready', src: 'setup-ready', alt: 'Your team is ready, with a hello from the Chief of Staff', caption: 'Your team is ready, and Chief is waiting for its first job.' },
-                    ] },
-                ]}
-            />
-        ),
+        Demo: () => <GuildDemo film="/projects/guild/guild-intro.mp4" poster="/projects/guild/poster.webp" />,
     },
     {
         id: 'rivetfields',
@@ -267,25 +224,16 @@ const Sheet = ({ project, onClose, onStep }) => {
                             <div className="work-intro">
                                 <span className="work-kicker">{project.kicker}</span>
                                 <h3 id="sheet-title" className="work-title">{project.title}</h3>
-                                <p className="work-pitch">{project.pitch}</p>
-                                <div className="work-links">
-                                    {project.links.map((l) => (l.soon ? (
-                                        <span key={l.label} className="btn btn-secondary btn-sm is-soon" aria-disabled="true">{l.label}</span>
-                                    ) : (
-                                        <a key={l.href} href={l.href} className="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
-                                            <LinkIcon kind={l.icon} /> {l.label}
-                                        </a>
-                                    )))}
-                                </div>
                             </div>
-                            <dl className="work-impact">
-                                {project.impact.map(([v, k]) => (
-                                    <div key={k}>
-                                        <dt>{k}</dt>
-                                        <dd>{v}</dd>
-                                    </div>
-                                ))}
-                            </dl>
+                            <div className="work-links">
+                                {project.links.map((l) => (l.soon ? (
+                                    <span key={l.label} className="btn btn-secondary btn-sm is-soon" aria-disabled="true">{l.label}</span>
+                                ) : (
+                                    <a key={l.href} href={l.href} className="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                                        <LinkIcon kind={l.icon} /> {l.label}
+                                    </a>
+                                )))}
+                            </div>
                         </header>
 
                         <div className="work-stage surface">
@@ -294,12 +242,24 @@ const Sheet = ({ project, onClose, onStep }) => {
                             </Suspense>
                         </div>
 
+                        <p className="work-pitch">{project.pitch}</p>
+
                         <div className="work-foot">
                             <ul className="work-notes">
                                 {project.notes.map((n) => <li key={n}>{n}</li>)}
                             </ul>
-                            <div className="work-stack">
-                                {project.stack.map((s) => <span key={s} className="chip">{s}</span>)}
+                            <div className="work-side">
+                                <dl className="work-impact">
+                                    {project.impact.map(([v, k]) => (
+                                        <div key={k}>
+                                            <dt>{k}</dt>
+                                            <dd>{v}</dd>
+                                        </div>
+                                    ))}
+                                </dl>
+                                <div className="work-stack">
+                                    {project.stack.map((s) => <span key={s} className="chip">{s}</span>)}
+                                </div>
                             </div>
                         </div>
 
