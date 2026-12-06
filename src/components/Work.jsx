@@ -92,6 +92,38 @@ const projects = [
         ),
     },
     {
+        id: 'guild',
+        kicker: 'Now building · Mac app',
+        title: 'Guild',
+        teaser: 'A small team of AI workers on your Mac. Your crew does the work; you make the calls.',
+        cta: 'Watch the film',
+        pitch: 'A Mac app for running a small team of AI workers, led by a Chief of Staff. Workers do real work and report to one Inbox, and anything risky waits for your approval. Watch the 99-second intro, then flip through the real app.',
+        impact: [['1 Inbox', 'for the whole team'], ['You', 'approve anything risky']],
+        stack: ['Swift', 'TypeScript', 'JavaScript', 'OpenClaw', 'Node.js'],
+        notes: [
+            'The Chief of Staff proposes work as cards, such as a new worker or a task. Nothing it proposes runs until you approve it.',
+            'Each worker gets only the tools and connections you give it. Google Drive given to Bookkeeper can be used by Bookkeeper alone.',
+            'Workers browse the web in Guild’s own browser. Watch live, or take over, click and type yourself, then hand it back.',
+            'Chief’s eyes sit either side of the MacBook notch and follow your pointer. Hover to see what needs you, or say “Hey Chief”.',
+            'It runs its own pinned engine (OpenClaw) on your Mac, in its own folder. The thinking comes from the AI you pick.',
+        ],
+        links: [{ label: 'Full-screen film', href: '/projects/guild/guild-intro.mp4', icon: 'out' }],
+        Preview: () => <BrowserPreview src="/projects/guild/inbox-800.webp" />,
+        Demo: () => (
+            <BrowserDemo
+                title="Guild"
+                shots={[
+                    { label: 'Film', video: '/projects/guild/guild-intro.mp4', poster: '/projects/guild/poster.webp', alt: 'Guild’s 99-second intro film: building a team, an approval, Chief proposing a worker, and the notch' },
+                    { label: 'Inbox', src: '/projects/guild/inbox.webp', alt: 'Guild Inbox with Bookkeeper’s expense check waiting for approval: approve R-05 ($84.20) or deny it' },
+                    { label: 'Chief', src: '/projects/guild/chief.webp', alt: 'Chat with the Chief of Staff, who proposed a new worker, Clerk, to watch supplier prices every weekday' },
+                    { label: 'Browser', src: '/projects/guild/browser.webp', alt: 'Clerk’s chat beside its live browser on a supplier’s price list, with a Take over button' },
+                    { label: 'Workers', src: '/projects/guild/workers.webp', alt: 'Guild Workers page with two workers, Bookkeeper and Clerk' },
+                    { label: 'Looks', src: '/projects/guild/looks.webp', alt: 'Guild Settings, Appearance: themes and fonts, in dark mode' },
+                ]}
+            />
+        ),
+    },
+    {
         id: 'rivetfields',
         kicker: 'Now building · Co-founder',
         title: 'Rivetfields',
