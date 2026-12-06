@@ -8,7 +8,7 @@ import { GitHubIcon, ArrowUpRight } from './Icons';
 const WhatsAppDemo = lazy(() => import('./demos/WhatsAppDemo'));
 const BrowserDemo = lazy(() => import('./demos/BrowserDemo'));
 const PhoneGallery = lazy(() => import('./demos/PhoneGallery'));
-const GuildDemo = lazy(() => import('./demos/GuildDemo'));
+const MacGallery = lazy(() => import('./demos/MacGallery'));
 import { BridgePreview, BrowserPreview, PhonesPreview, RivetPreview } from './demos/Previews';
 import './Work.css';
 
@@ -97,8 +97,8 @@ const projects = [
         kicker: 'Now building · Mac app',
         title: 'Guild',
         teaser: 'A small team of AI workers on your Mac. Your crew does the work; you make the calls.',
-        cta: 'Try the app',
-        pitch: 'A Mac app for running a small team of AI workers, led by a Chief of Staff. Workers do real work and report to one Inbox, and anything risky waits for your approval. Try it below on the app’s real screens: build a team, approve a request, and make it yours. Or watch the 99-second film.',
+        cta: 'Tour the app',
+        pitch: 'A Mac app for running a small team of AI workers, led by a Chief of Staff. Workers do real work and report to one Inbox, and anything risky waits for your approval. Tour each part of the app below, or watch the 99-second film.',
         impact: [['1 Inbox', 'for the whole team'], ['You', 'approve anything risky']],
         stack: ['Swift', 'TypeScript', 'JavaScript', 'OpenClaw', 'Node.js'],
         notes: [
@@ -113,7 +113,24 @@ const projects = [
             { label: 'Full-screen film', href: '/projects/guild/guild-intro.mp4', icon: 'out' },
         ],
         Preview: () => <BrowserPreview src="/projects/guild/inbox-800.webp" />,
-        Demo: () => <GuildDemo film="/projects/guild/guild-intro.mp4" poster="/projects/guild/poster.webp" />,
+        Demo: () => (
+            <MacGallery
+                title="Guild"
+                note="Sample team and data, from the app itself."
+                shots={[
+                    { label: 'Inbox', src: '/projects/guild/screens/inbox.webp', alt: 'Guild Inbox: Bookkeeper asks to approve an $84.20 receipt, with Approve and Deny buttons', caption: 'Every worker reports here. Anything risky waits for you: approve, deny or reply.' },
+                    { label: 'Chief of Staff', src: '/projects/guild/screens/chief.webp', alt: 'Chat with the Chief of Staff, who proposes a new worker called Clerk as a card to approve', caption: 'Ask Chief for help. It proposes a worker or a task, and nothing is created until you approve.' },
+                    { label: 'Workers', src: '/projects/guild/screens/workers.webp', alt: 'Guild Workers page with Bookkeeper and Clerk', caption: 'Your team at a glance. Add a worker yourself, or ask Chief.' },
+                    { label: 'A worker', src: '/projects/guild/screens/worker.webp', alt: 'Bookkeeper’s page: model, instructions and tool switches for files, the web, a browser and commands', caption: 'Each worker gets only the tools you switch on.' },
+                    { label: 'Connections', src: '/projects/guild/screens/connections.webp', alt: 'Connections page with the Google Drive sheet open, given to Bookkeeper only', caption: 'Give an app like Google Drive to one worker, and only that worker can use it.' },
+                    { label: 'Watch', src: '/projects/guild/screens/watch.webp', alt: 'Clerk browsing a supplier price list in Guild’s own browser, shown beside its chat', caption: 'Workers browse in Guild’s own browser. Watch live, or take over and hand it back.' },
+                    { label: 'Morning brief', src: '/projects/guild/screens/brief.webp', alt: 'Chief of Staff’s morning brief open in the Inbox', caption: 'Each morning Chief sums up what got done and what is waiting for you.' },
+                    { label: 'Looks', src: '/projects/guild/screens/looks.webp', alt: 'Settings, Appearance: light or dark mode, colour themes and fonts', caption: 'Light or dark, with colour themes and fonts to make it yours.' },
+                    { label: 'Setup', src: '/projects/guild/screens/setup.webp', alt: 'Guild setup: Your team is ready, with a hello from the Chief of Staff', caption: 'Pick the AI you already have and meet your Chief of Staff. It takes about a minute.' },
+                ]}
+                film={{ label: 'The film', caption: 'Guild in 99 seconds.', src: '/projects/guild/guild-intro.mp4', poster: '/projects/guild/poster.webp', alt: 'Guild’s 99-second intro film' }}
+            />
+        ),
     },
     {
         id: 'rivetfields',
