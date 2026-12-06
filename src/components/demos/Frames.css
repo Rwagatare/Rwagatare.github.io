@@ -57,15 +57,6 @@
   flex: none;
 }
 
-.bframe-title {
-  flex: 1;
-  margin-right: 47px; /* the dots' width, so the title sits in the middle */
-  text-align: center;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--label-2);
-}
-
 .bframe-open {
   display: grid;
   place-items: center;
@@ -103,23 +94,6 @@
   transform: none;
 }
 
-.bframe-app .bframe-view {
-  aspect-ratio: 31 / 20; /* the app's own window, so a screen is never cropped */
-}
-
-.bframe .bframe-view.is-film {
-  aspect-ratio: 16 / 9;
-  background: #060b18;
-}
-
-.bframe-view video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
 .bframe-view iframe {
   position: absolute;
   inset: 0;
@@ -152,7 +126,6 @@
   .bframe-view {
     aspect-ratio: 4 / 3.4;
   }
-
 
   .bframe-tabs {
     margin: 12px;

@@ -8,6 +8,7 @@ import { GitHubIcon, ArrowUpRight } from './Icons';
 const WhatsAppDemo = lazy(() => import('./demos/WhatsAppDemo'));
 const BrowserDemo = lazy(() => import('./demos/BrowserDemo'));
 const PhoneGallery = lazy(() => import('./demos/PhoneGallery'));
+const GuildDemo = lazy(() => import('./demos/GuildDemo'));
 import { BridgePreview, BrowserPreview, PhonesPreview, RivetPreview } from './demos/Previews';
 import './Work.css';
 
@@ -96,8 +97,8 @@ const projects = [
         kicker: 'Now building · Mac app',
         title: 'Guild',
         teaser: 'A small team of AI workers on your Mac. Your crew does the work; you make the calls.',
-        cta: 'Watch the film',
-        pitch: 'A Mac app for running a small team of AI workers, led by a Chief of Staff. Workers do real work and report to one Inbox, and anything risky waits for your approval. Watch the 99-second intro, then flip through the real app.',
+        cta: 'Try the app',
+        pitch: 'A Mac app for running a small team of AI workers, led by a Chief of Staff. Workers do real work and report to one Inbox, and anything risky waits for your approval. Try it below on the app’s real screens: build a team, approve a request, and make it yours. Or watch the 99-second film.',
         impact: [['1 Inbox', 'for the whole team'], ['You', 'approve anything risky']],
         stack: ['Swift', 'TypeScript', 'JavaScript', 'OpenClaw', 'Node.js'],
         notes: [
@@ -107,21 +108,12 @@ const projects = [
             'Chief’s eyes sit either side of the MacBook notch and follow your pointer. Hover to see what needs you, or say “Hey Chief”.',
             'It runs its own pinned engine (OpenClaw) on your Mac, in its own folder. The thinking comes from the AI you pick.',
         ],
-        links: [{ label: 'Full-screen film', href: '/projects/guild/guild-intro.mp4', icon: 'out' }],
+        links: [
+            { label: 'Download for Mac · Coming soon', soon: true },
+            { label: 'Full-screen film', href: '/projects/guild/guild-intro.mp4', icon: 'out' },
+        ],
         Preview: () => <BrowserPreview src="/projects/guild/inbox-800.webp" />,
-        Demo: () => (
-            <BrowserDemo
-                title="Guild"
-                shots={[
-                    { label: 'Film', video: '/projects/guild/guild-intro.mp4', poster: '/projects/guild/poster.webp', alt: 'Guild’s 99-second intro film: building a team, an approval, Chief proposing a worker, and the notch' },
-                    { label: 'Inbox', src: '/projects/guild/inbox.webp', alt: 'Guild Inbox with Bookkeeper’s expense check waiting for approval: approve R-05 ($84.20) or deny it' },
-                    { label: 'Chief', src: '/projects/guild/chief.webp', alt: 'Chat with the Chief of Staff, who proposed a new worker, Clerk, to watch supplier prices every weekday' },
-                    { label: 'Browser', src: '/projects/guild/browser.webp', alt: 'Clerk’s chat beside its live browser on a supplier’s price list, with a Take over button' },
-                    { label: 'Workers', src: '/projects/guild/workers.webp', alt: 'Guild Workers page with two workers, Bookkeeper and Clerk' },
-                    { label: 'Looks', src: '/projects/guild/looks.webp', alt: 'Guild Settings, Appearance: themes and fonts, in dark mode' },
-                ]}
-            />
-        ),
+        Demo: () => <GuildDemo film="/projects/guild/guild-intro.mp4" poster="/projects/guild/poster.webp" />,
     },
     {
         id: 'rivetfields',
@@ -230,11 +222,13 @@ const Sheet = ({ project, onClose, onStep }) => {
                                 <h3 id="sheet-title" className="work-title">{project.title}</h3>
                                 <p className="work-pitch">{project.pitch}</p>
                                 <div className="work-links">
-                                    {project.links.map((l) => (
+                                    {project.links.map((l) => (l.soon ? (
+                                        <span key={l.label} className="btn btn-secondary btn-sm is-soon" aria-disabled="true">{l.label}</span>
+                                    ) : (
                                         <a key={l.href} href={l.href} className="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
                                             <LinkIcon kind={l.icon} /> {l.label}
                                         </a>
-                                    ))}
+                                    )))}
                                 </div>
                             </div>
                             <dl className="work-impact">

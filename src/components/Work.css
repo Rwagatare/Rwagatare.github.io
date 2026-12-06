@@ -626,3 +626,9 @@
   font-size: 14px;
   color: var(--label-3);
 }
+
+/* A link that isn't live yet, such as a download that's coming soon. */
+.is-soon {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
