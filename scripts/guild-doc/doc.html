@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guild · Technical overview</title>
+<style>{css}</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-top"><span class="mark">✳</span> Guild</div>
+  <div class="cover-mid">
+    <p class="kicker">Technical overview · v1.0</p>
+    <h1>A small team of AI workers on your Mac, led by a Chief of Staff.</h1>
+    <p class="lede">Architecture, data model, security model, wireframes and wireflows of Guild, a macOS app in active development.</p>
+  </div>
+  <dl class="cover-meta">
+    <div><dt>Author</dt><dd>Livingstone Rwagatare</dd></div>
+    <div><dt>Date</dt><dd>December 2026</dd></div>
+    <div><dt>Status</dt><dd>In development · download coming soon</dd></div>
+    <div><dt>Web</dt><dd>rwagatare.github.io/#project-guild</dd></div>
+  </dl>
+  <p class="cover-note">Screens and wireframes are drawn from the app’s own page with sample data (Bookkeeper, Clerk, Harbor Print, Wrenfield Packaging are made up). Facts were checked against Guild’s source code on 6 December 2026.</p>
+</section>
+
+<section class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#summary">Summary</a></li>
+    <li><a href="#concepts">Concepts</a></li>
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#page">How the page works</a></li>
+    <li><a href="#data">Data model</a></li>
+    <li><a href="#security">Security and privacy</a></li>
+    <li><a href="#ia">Information architecture</a></li>
+    <li><a href="#wireframes">Wireframes</a></li>
+    <li><a href="#wireflows">Wireflows</a></li>
+    <li><a href="#sequence">A task, end to end</a></li>
+    <li><a href="#design">Design system</a></li>
+    <li><a href="#engineering">Engineering</a></li>
+  </ol>
+</section>
+
+<section id="summary">
+  <h2><span class="n">1</span>Summary</h2>
+  <p class="big">Guild is a Mac app for running a small team of AI workers. A Chief of Staff runs the team; workers do real work, such as checking receipts or watching supplier prices, and report to one Inbox. Anything risky waits for your approval.</p>
+  <div class="cards">
+    <div><h4>You decide</h4><p>Workers ask before they act on anything that matters: running a command, clicking or typing in a website, sending an email, creating an event. Chief proposes workers and tasks; nothing is created until you click.</p></div>
+    <div><h4>Each worker gets only what you give it</h4><p>Tools are switches per worker. A connection such as Google Drive is given to one worker, and only that worker can use it.</p></div>
+    <div><h4>On your Mac, with its own engine</h4><p>Guild starts its own pinned engine (OpenClaw) on your Mac, reachable only from the Mac itself. The thinking comes from the AI you pick: ChatGPT, Claude, Gemini, Grok, OpenRouter and more.</p></div>
+    <div><h4>One place to decide</h4><p>Today shows the one decision that needs you, who is working, and your team’s week. The Inbox holds every report, question and approval.</p></div>
+  </div>
+  <table class="facts">
+    <tr><th>App</th><td>Swift, macOS 14 or later; one window, or a compact panel under the notch</td></tr>
+    <tr><th>Interface</th><td>TypeScript page in a WKWebView: about 27,700 lines in 120 modules</td></tr>
+    <tr><th>Engine</th><td>OpenClaw 2026.11.3, pinned, on bundled Node; five Guild plugins</td></tr>
+    <tr><th>Tests</th><td>732 unit tests, plus browser checks of layout, contrast and network in every theme</td></tr>
+  </table>
+</section>
+
+<section id="concepts">
+  <h2><span class="n">2</span>Concepts</h2>
+  <table class="gloss">
+    <tr><th>Chief of Staff</th><td>The agent that runs your team. It reads every worker’s conversations and reports, proposes new workers and tasks, and writes the morning brief. It acts on nothing itself.</td></tr>
+    <tr><th>Worker</th><td>An agent with a name, a one-line job, a model and the tools you switched on. Departments group them.</td></tr>
+    <tr><th>Task</th><td>Work given to a worker: now, tonight, every weekday, weekly, once at a time, or a cron expression. Each is a job in the engine’s scheduler.</td></tr>
+    <tr><th>Run</th><td>One execution of a task, in its own conversation, ending done or failed.</td></tr>
+    <tr><th>Inbox</th><td>Every task’s conversation once its worker writes in it, plus channel-access requests. Ordinary chats are never mail.</td></tr>
+    <tr><th>Approval</th><td>Two kinds. The engine holds a command or a browser action until you click Allow once or Deny. A worker can also ask in its report, as an approval card whose answer goes back as your reply.</td></tr>
+    <tr><th>Connection</th><td>An app (Gmail, Drive, Calendar, QuickBooks) or a channel (such as Telegram), given to the workers you choose.</td></tr>
+    <tr><th>Watch</th><td>A live view of a worker’s own browser. Take over to click and type yourself, then hand it back.</td></tr>
+    <tr><th>Notch panel</th><td>A compact Guild under the MacBook’s notch: Today, Inbox, Workers and Chief. Chief’s eyes sit beside the camera.</td></tr>
+  </table>
+</section>
+
+<section id="architecture" class="break">
+  <h2><span class="n">3</span>Architecture</h2>
+  <p>Three parts, each owning one thing. The <b>engine</b> owns all state and sign-ins. The <b>page</b> owns the interface and the look. The <b>app</b> owns windows, the microphone, the lock and updates. Neither side keeps a copy of the other’s state.</p>
+  <figure class="diagram">{architecture}<figcaption>Figure 1. Guild on one Mac. Arrows to the right are the only traffic that leaves it: what a worker sends to the AI provider you signed in to, and to a channel or business tool you connected.</figcaption></figure>
+  <h3>How the parts start and talk</h3>
+  <ul>
+    <li><b>The app starts the engine</b> on bundled Node with a clean environment, and reads its status as JSON lines (starting, ready, error). Closing the pipe stops it; the app never kills processes by name or port.</li>
+    <li><b>The engine binds to loopback only</b>, with token auth and network discovery off.</li>
+    <li><b>The page holds one WebSocket</b> to the Gateway, accepting only <code>ws://127.0.0.1</code> or <code>ws://localhost</code>, protocol version 4, with a challenge handshake. The device pairs with an Ed25519 key; the Gateway then mints a device token. The app hands the page the engine’s token once per load; the page’s address never carries it.</li>
+    <li><b>App and page talk over a narrow bridge</b>: the page posts status (never secrets) and requests such as “open the workspace” or “unlock”; the app calls back with surface changes, updates, voice events and the lock. Arguments travel as JSON, so nothing said aloud can change the script.</li>
+  </ul>
+</section>
+
+<section id="page">
+  <h2><span class="n">4</span>How the page works</h2>
+  <ul class="spaced">
+    <li><b>One connection, one store.</b> A single connection object owns the socket, the handshake and reconnection (backoff from 0.8 s, ×1.7, up to 15 s). A single workspace store holds what the page knows; views read it and only its methods change it.</li>
+    <li><b>Views are pure functions</b> that return HTML strings, with every value escaped. Rendering is batched into one animation frame, skipped when nothing changed, and a streaming reply patches only its own turn.</li>
+    <li><b>Every reply is checked.</b> Each Gateway answer passes a compiled TypeBox validator or a hand-written decoder that fails loudly with the method and field. Validators are compiled ahead, so no <code>eval</code> is needed under the page’s policy.</li>
+    <li><b>A strict Content-Security-Policy</b>: scripts and styles from the app itself, sockets only to loopback, no objects, no forms, no base URL.</li>
+    <li><b>Models speak plain text plus fenced JSON blocks</b> (<code>guild-inbox</code>, <code>guild-chief</code>, <code>guild-handoff</code>), each parsed in exactly one module. A proposal counts as decided only on a row the Gateway itself writes, so a model can’t approve its own proposal.</li>
+    <li><b>Today is computed, never written.</b> Every sentence on Today (“1 decision, about 20 seconds”, “Your team ran 17 tasks for $1.84”) comes from facts in code, not from a model.</li>
+  </ul>
+  <h3>What the page asks the engine</h3>
+  <table class="api">
+    <tr><th>Workers</th><td><code>agents.list · create · update · delete · files.get/set · workspace.list/get</code></td></tr>
+    <tr><th>Chats</th><td><code>sessions.list · create · patch · delete · subscribe · usage</code>, <code>chat.send · history · abort · inject</code></td></tr>
+    <tr><th>Tasks</th><td><code>cron.list · add · update · remove · run · runs · history</code></td></tr>
+    <tr><th>Settings, models</th><td><code>config.get · patch</code>, <code>models.list · authStatus · authLogin · authSetApiKey</code>, <code>wizard.*</code></td></tr>
+    <tr><th>Approvals</th><td><code>exec.approval.resolve</code>, <code>plugin.approval.resolve</code>, and their requested/resolved events</td></tr>
+    <tr><th>Voice</th><td><code>talk.catalog</code>, <code>talk.session.*</code>, <code>voicewake.get · set</code></td></tr>
+    <tr><th>Guild’s plugins</th><td><code>guild.google.*</code>, <code>guild.browser.*</code>, <code>guild.channelAccess.*</code>, <code>guild.log</code></td></tr>
+  </table>
+</section>
+
+<section id="data" class="break">
+  <h2><span class="n">5</span>Data model</h2>
+  <p>Guild adds no database: every concept maps onto something the engine already stores, and the page derives the rest.</p>
+  <figure class="diagram">{data_model}<figcaption>Figure 2. Guild’s concepts and the engine primitives behind them. Solid arrows: how the engine stores it. Dashed: what the page derives or enforces. A proposal counts as decided only on a row the Gateway itself writes, so a model can’t approve its own proposal.</figcaption></figure>
+  <table class="gloss small">
+    <tr><th>Worker</th><td>An engine agent. Its job line lives in <code>AGENTS.md</code>, its department and voice in <code>IDENTITY.md</code>; its tools in <code>agents.entries.&lt;id&gt;.tools.alsoAllow</code> (and <code>tools.deny</code> when switched off).</td></tr>
+    <tr><th>Chief of Staff</th><td>Agent <code>chief</code>, conversation <code>agent:chief:main</code>. Its <code>USER.md</code> holds your name and the workspace’s.</td></tr>
+    <tr><th>Task</th><td><code>cron.add</code> with an isolated agent turn. Now is <code>at</code> two seconds ahead; weekdays is a cron expression on days 1–5, in your time zone.</td></tr>
+    <tr><th>Run and mail</th><td>A run lives in <code>agent:&lt;worker&gt;:cron:&lt;job&gt;</code>. It becomes an Inbox thread once the worker writes; a trailing <code>guild-inbox</code> block makes it a question or an approval.</td></tr>
+    <tr><th>Connection</th><td>An MCP server in <code>mcp.servers.&lt;name&gt;</code>, visible to a worker only when its own allow-list names <code>&lt;name&gt;__*</code>.</td></tr>
+  </table>
+</section>
+
+<section id="security" class="break">
+  <h2><span class="n">6</span>Security and privacy</h2>
+  <p>The model is simple: workers start with almost nothing, gain only what you switch on, and ask before anything with consequences.</p>
+  <h3>What waits for your click</h3>
+  <table class="gloss">
+    <tr><th>Commands</th><td>Off by default. Switched on, every command asks first, and runs once after you allow it.</td></tr>
+    <tr><th>The web</th><td>Looking is free. Clicking, typing, pressing keys, uploading, answering dialogs, downloading and running script in a page all ask first. Paying online is covered because every click asks.</td></tr>
+    <tr><th>Email and calendar</th><td>Sending a Gmail message and creating a Calendar event ask first.</td></tr>
+    <tr><th>New workers and tasks</th><td>Chief only proposes; you approve. A voice never approves anything.</td></tr>
+  </table>
+  <h3>Boundaries</h3>
+  <ul class="spaced">
+    <li><b>Defaults</b>: a minimal tool profile, commands denied, files limited to the worker’s own folder, the Gateway tool denied. The Chief of Staff can message, not act: it is denied sending, spawning, session and secret tools.</li>
+    <li><b>The engine is local.</b> It binds to loopback; the page connects only to loopback, with a token and a paired device key.</li>
+    <li><b>Workers’ browser</b> is the engine’s own profile, headless, never your Chrome profile, with in-page script evaluation off. Watch frames are never stored.</li>
+    <li><b>Keys and sign-ins.</b> In the app’s own words: “Keys and sign-ins stay on this Mac, in Guild’s engine.” A pasted API key goes to the engine, which keeps it; the page never stores it, and it is never in a link or a log. Google sign-in uses OAuth with PKCE; its secrets are files readable only by you.</li>
+    <li><b>What leaves the Mac</b>: “Only what a worker sends to the AI provider you signed in to, and to a channel or business tool you connected.”</li>
+    <li><b>The lock</b> uses macOS’s own check (Touch ID, or the Mac’s password): on open, on sleep, after 5, 15 or 60 minutes away, or with ⌃⌘L. Guild stores nothing of it, and your team keeps working while it’s locked.</li>
+    <li><b>“Hey Chief”</b> is recognised on the device by macOS speech, with no server fallback and nothing logged.</li>
+  </ul>
+</section>
+
+<section id="ia" class="break">
+  <h2><span class="n">7</span>Information architecture</h2>
+  <p>One window with a sidebar, the same places in a compact notch panel, and a first-run setup.</p>
+  <figure class="diagram">{sitemap}<figcaption>Figure 3. Guild’s places and what each holds.</figcaption></figure>
+</section>
+
+<section class="wide divider" id="wireframes">
+  <h2><span class="n">8</span>Wireframes</h2>
+  <p>Low-fidelity wireframes of Guild’s main screens, drawn from the real page’s layout at its 1240 × 800 window: every card, control and line sits where the app puts it. Headings and labels are real; body copy is shown as grey bars. Numbers mark what the notes explain.</p>
+</section>
+{wireframes}
+
+<section class="wide divider" id="wireflows">
+  <h2><span class="n">9</span>Wireflows</h2>
+  <p>The main journeys, screen by screen. The ringed control on each screen is the one clicked; the arrow says what it does and leads to the screen the app really shows next.</p>
+</section>
+{flows}
+
+<section id="sequence" class="break">
+  <h2><span class="n">10</span>A task, end to end</h2>
+  <p>From giving a task to approving what the worker asks. Orange steps are yours.</p>
+  <figure class="diagram">{sequence}<figcaption>Figure 4. Giving Bookkeeper a task, and approving a receipt over its limit.</figcaption></figure>
+</section>
+
+<section id="design" class="break">
+  <h2><span class="n">11</span>Design system</h2>
+  <table class="gloss">
+    <tr><th>Mode</th><td>System, light or dark; a theme chosen for each.</td></tr>
+    <tr><th>Themes</th><td>Twelve: Ocean (default), Guild, Grove, Ember, Iris, Plum, Amber, Moss, Mocha, Crimson, Sky, Orchid.</td></tr>
+    <tr><th>Fonts</th><td>Five, bundled under the SIL Open Font License: System, Serif (New York), Mono (JetBrains Mono), Geometric (Space Grotesk), Legible (Atkinson Hyperlegible Next).</td></tr>
+    <tr><th>Adjustments</th><td>Contrast, glass (60–100), motion speed (0–400 ms; 0 turns motion off), zoom (90–140 %), 12- or 24-hour clock, your own name and logo.</td></tr>
+    <tr><th>Accessibility</th><td>Browser tests check text contrast against WCAG AA (4.5 : 1) in every theme and mode, that every dialog’s controls are reachable at the window’s sizes, and that the page makes no request outside the Mac.</td></tr>
+  </table>
+</section>
+
+<section id="engineering">
+  <h2><span class="n">12</span>Engineering</h2>
+  <table class="facts">
+    <tr><th>Interface</th><td>TypeScript, about 27,700 lines in 120 modules; bundled by esbuild (ES2022)</td></tr>
+    <tr><th>App</th><td>Swift, about 9,200 lines, built with warnings as errors; 4,500 lines of Swift tests</td></tr>
+    <tr><th>Engine</th><td>OpenClaw 2026.11.3, pinned with its lockfile; Guild’s five plugins in plain ES modules (about 1,450 lines)</td></tr>
+    <tr><th>Tests</th><td>732 unit tests (Node’s test runner); protocol, end-to-end, panel and layout suites in Playwright</td></tr>
+    <tr><th>Quality gate</th><td><code>npm run check</code>: Biome and swift-format (strict), the TypeScript type check, then the build</td></tr>
+    <tr><th>Build and release</th><td>Built, tested and released on a Mac, with no paid services. The app bundles the page, the engine and Node for Apple silicon.</td></tr>
+    <tr><th>Licences</th><td>Free and permissive only, for every bundled piece; each recorded with its source. Nothing is fetched at runtime.</td></tr>
+  </table>
+  <h3>Status</h3>
+  <p>Guild is in active development. The download for Mac is coming soon; try the app’s real screens and watch the 99-second film at <b>rwagatare.github.io/#project-guild</b>.</p>
+</section>
+
+</body>
+</html>

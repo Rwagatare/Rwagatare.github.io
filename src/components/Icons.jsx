@@ -22,3 +22,9 @@ export const ArrowUpRight = ({ size = 14 }) => (
         <path d="M7 17 17 7M8 7h9v9" />
     </svg>
 );
+
+export const ArrowDown = ({ size = 14 }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 4v13M6 12l6 6 6-6M5 21h14" />
+    </svg>
+);

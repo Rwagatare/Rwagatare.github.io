@@ -4,7 +4,7 @@ import useScrollReveal from '../hooks/useScrollReveal';
 import Eyebrow from './Eyebrow';
 import useTilt from '../hooks/useTilt';
 import useSiteTheme from '../hooks/useSiteTheme';
-import { GitHubIcon, ArrowUpRight } from './Icons';
+import { GitHubIcon, ArrowDown, ArrowUpRight } from './Icons';
 // Demos only render inside an opened project, so load them on demand.
 const WhatsAppDemo = lazy(() => import('./demos/WhatsAppDemo'));
 const BrowserDemo = lazy(() => import('./demos/BrowserDemo'));
@@ -115,6 +115,7 @@ const projects = [
         links: [
             { label: 'Download for Mac · Coming soon', soon: true },
             { label: 'Full-screen film', href: '/projects/guild/guild-intro.mp4', icon: 'out' },
+            { label: 'Technical overview (PDF)', href: '/projects/guild/guild-technical-overview.pdf', icon: 'file', download: 'Guild technical overview.pdf' },
         ],
         Preview: GuildPreview,
         Demo: () => <GuildDemo film="/projects/guild/guild-intro.mp4" poster="/projects/guild/poster.webp" />,
@@ -149,7 +150,7 @@ const transition = (update) => {
     document.startViewTransition(() => flushSync(update));
 };
 
-const LinkIcon = ({ kind }) => (kind === 'gh' ? <GitHubIcon size={15} /> : <ArrowUpRight size={13} />);
+const LinkIcon = ({ kind }) => (kind === 'gh' ? <GitHubIcon size={15} /> : kind === 'file' ? <ArrowDown size={13} /> : <ArrowUpRight size={13} />);
 
 /* ── Expanded project ─────────────────────────────── */
 
@@ -229,7 +230,7 @@ const Sheet = ({ project, onClose, onStep }) => {
                                 {project.links.map((l) => (l.soon ? (
                                     <span key={l.label} className="btn btn-secondary btn-sm is-soon" aria-disabled="true">{l.label}</span>
                                 ) : (
-                                    <a key={l.href} href={l.href} className="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                                    <a key={l.href} href={l.href} className="btn btn-secondary btn-sm" {...(l.download ? { download: l.download } : { target: '_blank', rel: 'noopener noreferrer' })}>
                                         <LinkIcon kind={l.icon} /> {l.label}
                                     </a>
                                 )))}
