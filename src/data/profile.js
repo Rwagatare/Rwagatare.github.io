@@ -29,6 +29,8 @@ export const experience = [
         points: [
             'Building benchmark datasets distilled from frontier models, end-to-end simulation environments, and private inference that runs in the customer’s own cloud.',
             'Built a working prototype data harness for Day of AI’s pilot: natural-language analytics over social posts and program data with source-linked answers, reusable workflows, and scheduled reporting.',
+            'Built a React 19 + TypeScript + Vite analyst workspace for the Day of AI pilot; every Apache ECharts figure links to its source data, with a verification panel for checking any number against its source.',
+            'Built the Node.js API layer behind the workspace and wrote Playwright end-to-end tests for it.',
         ],
         tags: ['RL environments', 'Evaluation', 'Private inference'],
     },
@@ -50,7 +52,7 @@ export const experience = [
         ],
     },
     {
-        org: 'CATLAB (Center for Applied Technology)',
+        org: 'Center for Applied Technology Lab (CATLAB)',
         role: 'Software Engineering Intern',
         period: 'May – Aug 2024',
         place: 'Santa Barbara, CA',
@@ -73,11 +75,10 @@ export const education = {
 };
 
 export const skills = [
-    { group: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'C++', 'Java'] },
+    { group: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'SQL'] },
     { group: 'Backend & data', items: ['FastAPI', 'Node.js', 'REST APIs', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'Redis', 'pytest'] },
-    { group: 'Frontend', items: ['React', 'TypeScript', 'PWAs', 'TensorFlow.js'] },
-    { group: 'Systems', items: ['Linux (services, permissions, logs)', 'TCP/IP, DNS & ports', 'OS fundamentals', 'Data structures & algorithms'] },
-    { group: 'Tooling', items: ['Docker', 'Git', 'GitHub Actions', 'Shell scripting'] },
+    { group: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'CSS', 'Apache ECharts', 'PWAs', 'TensorFlow.js'] },
+    { group: 'Tooling', items: ['Docker', 'Git', 'GitHub Actions', 'Playwright', 'Linux', 'Shell scripting'] },
 ];
 
 // Community & leadership (from the previous site's leadership list + resume).
