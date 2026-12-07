@@ -24,6 +24,8 @@ const projects = [
         teaser: 'AI tutors on the one app every teacher already has.',
         cta: 'Message the bot',
         pitch: 'AI tutors on the one app every teacher already has. The phone below runs the real command set, and the trace shows what the server does with each message.',
+        // TODO(Livingstone): is the Bridge the same system as the MIT RAISE pipeline (a capstone MIT took into production), or two separate systems? This decides where "5,000+ teachers reached" and "79+ tests in CI" appear, and whether the "In production" status stays.
+        // TODO(Livingstone): problem / role / outcome lines for the Playlab WhatsApp Bridge? (No such fields exist yet; tell me the text and where it goes.)
         impact: [['5,000+', 'teachers reached'], ['79+', 'tests in CI']],
         stack: ['Python', 'FastAPI', 'PostgreSQL', 'Alembic', 'Meta Cloud API', 'Docker'],
         notes: [
@@ -46,6 +48,7 @@ const projects = [
         impact: [['150+', 'teachers in Rwanda'], ['Offline', 'installable PWA']],
         stack: ['TensorFlow.js', 'MobileNet', 'Workbox', 'PWA', 'JavaScript'],
         notes: [
+            'Built at MIT RAISE / Day of AI for Rwandan classrooms with unreliable internet and low-powered Android phones; deployed to 150+ teachers.',
             'A Workbox service worker precaches the app and model (CacheFirst), so classrooms can train with no connection.',
             'Predictions stay steady on low-end Android phones thanks to a 10-frame smoothing buffer and a 65% confidence gate.',
             'Keyboard navigation, visible focus, high contrast, and light/dark themes.',
@@ -106,6 +109,10 @@ const projects = [
         impact: [['1 Inbox', 'for the whole team'], ['You', 'approve anything risky']],
         stack: ['Swift', 'TypeScript', 'JavaScript', 'OpenClaw', 'Node.js'],
         notes: [
+            'Founder / Product Lead: one person safely running a team of AI workers.',
+            'The 7 stable releases so far were private, by invitation only. A public release is coming.',
+            'Shipped 7 stable releases in 18 days (181 merged PRs), building with Claude Code.',
+            'Documented 45 dated design decisions in a handover wiki and built an eval workflow of 17 synthetic expense claims.',
             'The Chief of Staff proposes work as cards, such as a new worker or a task. Nothing it proposes runs until you approve it.',
             'Each worker gets only the tools and connections you give it. Google Drive given to Bookkeeper can be used by Bookkeeper alone.',
             'Workers browse the web in Guild’s own browser. Watch live, or take over, click and type yourself, then hand it back.',

@@ -17,7 +17,7 @@ const Hero = () => {
 
                         <h1 className="hero-name">{profile.name}</h1>
                         <p className="hero-statement">
-                            I build AI <span className="mark">people actually use.</span>
+                            I build AI <span className="mark">people actually use</span>, and interfaces that show their work.
                         </p>
                         <p className="hero-lede">
                             Teachers on WhatsApp. Classrooms in Rwanda. <span className="hero-lede-now">Now, agents at Rivetfields.</span>

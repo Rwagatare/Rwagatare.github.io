@@ -29,7 +29,6 @@ export const readings = [
     {
         year: 2026, cat: 'CS / Tech Ethics', title: 'Race After Technology', author: 'Ruha Benjamin', status: 'reading',
         cover: 'https://covers.openlibrary.org/b/isbn/9781509526406-L.jpg',
-        link: 'https://books.google.com/books?id=KZqJDwAAQBAJ',
         reflection: {
             summary: 'The "New Jim Code" and how tech can encode discrimination.',
             body: [
@@ -69,7 +68,6 @@ export const readings = [
     {
         year: 2026, cat: 'Self-Development', title: 'Designing for the Digital Age', author: 'Kim Goodwin', status: 'reading',
         cover: 'https://covers.openlibrary.org/b/isbn/9780470229101-L.jpg',
-        link: 'https://books.google.com/books?id=Hpf09QEACAAJ',
         reflection: {
             summary: 'Goal-directed design methods for real-world constraints.',
             body: [
@@ -85,14 +83,13 @@ export const readings = [
             ]
         }
     },
-    { year: 2026, cat: 'CS / Tech Ethics', title: 'Algorithms of Oppression', author: 'Safiya Noble', status: 'queued', cover: 'https://covers.openlibrary.org/b/isbn/9781479837243-L.jpg', link: 'https://books.google.com/books?id=XgKuDgAAQBAJ', reflection: null },
+    { year: 2026, cat: 'CS / Tech Ethics', title: 'Algorithms of Oppression', author: 'Safiya Noble', status: 'queued', cover: 'https://covers.openlibrary.org/b/isbn/9781479837243-L.jpg', reflection: null },
     { year: 2026, cat: 'Philosophy', title: 'The Ethics of Ambiguity', author: 'Simone de Beauvoir', status: 'queued', cover: 'https://covers.openlibrary.org/b/isbn/9781504054225-L.jpg', link: 'https://books.google.com/books?id=wMU3AQAAIAAJ', reflection: null },
 
     // ── 2025 ──
     {
         year: 2025, cat: 'CS / Tech Ethics', title: 'Weapons of Math Destruction', author: "Cathy O'Neil", status: 'completed',
         cover: 'https://covers.openlibrary.org/b/isbn/9780553418811-L.jpg',
-        link: 'https://books.google.com/books?id=NgEwBQAAQBAJ',
         reflection: {
             summary: 'How algorithms reinforce inequality at scale.',
             body: [
@@ -113,7 +110,6 @@ export const readings = [
     {
         year: 2025, cat: 'Philosophy', title: 'Pedagogy of the Oppressed', author: 'Paulo Freire', status: 'completed',
         cover: 'https://covers.openlibrary.org/b/isbn/9780826412768-L.jpg',
-        link: 'https://books.google.com/books?id=xfFXz15OaF4C',
         reflection: {
             summary: 'Education as liberation, not deposit.',
             body: [
@@ -155,7 +151,6 @@ export const readings = [
     {
         year: 2025, cat: 'Self-Development', title: 'Range', author: 'David Epstein', status: 'completed',
         cover: 'https://covers.openlibrary.org/b/isbn/9780735214484-L.jpg',
-        link: 'https://books.google.com/books?id=flMfDwAAQBAJ',
         reflection: {
             summary: 'Generalists outperform specialists in complex domains.',
             body: [
@@ -283,7 +278,6 @@ export const readings = [
     {
         year: 2023, cat: 'Philosophy', title: 'Man\'s Search for Meaning', author: 'Viktor Frankl', status: 'completed',
         cover: 'https://covers.openlibrary.org/b/isbn/9780807014295-L.jpg',
-        link: 'https://books.google.com/books?id=K2AvNE27BTMC',
         reflection: {
             summary: 'Purpose as the primary human drive.',
             body: [
@@ -325,7 +319,6 @@ export const readings = [
     {
         year: 2022, cat: 'CS / Tech Ethics', title: 'Automating Inequality', author: 'Virginia Eubanks', status: 'completed',
         cover: 'https://covers.openlibrary.org/b/isbn/9781250074317-L.jpg',
-        link: 'https://books.google.com/books?id=pmY7DwAAQBAJ',
         reflection: {
             summary: 'How automated systems target the most vulnerable.',
             body: [
