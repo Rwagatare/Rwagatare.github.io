@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Builds Guild's technical overview: scripts/guild-doc/out/guild-technical-overview.html, which print.mjs
+"""Builds Guild Lab's technical overview: scripts/guild-doc/out/guild-technical-overview.html, which print.mjs
 turns into public/projects/guild/guild-technical-overview.pdf.
 
     python3 scripts/guild-doc/build.py && node scripts/guild-doc/print.mjs
 
 Wireframes are drawn from the real page's layout (layout.json, from the shoot); facts were checked against
-Guild's source on 6 Dec 2026.
+Guild Lab's source on 22 Dec 2026.
 """
 import os
 import sys
@@ -39,7 +39,7 @@ first_switch = lambda x: True
 
 WIREFRAMES = [
     annotated("today", "W1 · Today", [mark("today", "^zBookkeeperApproval", "td-paper", 1), mark("today", "^Approve R-05", "btn", 2, dx=-10),
-                                       mark("today", "Clerk", "td-row", 3), mark("today", "^Your team ran", "td-week", 4, dy=16), mark("today", "^zChief of Staff", "cos-link", 5)],
+                                       mark("today", "Clerk", "td-row", 3), mark("today", "^Your team ran", "td-week", 4, dy=16), mark("today", "^zChief", "cos-link", 5)],
               [(1, "The desk: what waits on you, one card at a time, newest first. Later puts one off."),
                (2, "Decide in place: Approve or Deny, or A and D on the keyboard."),
                (3, "Your team right now: working, waiting on you, stuck, free; one state per worker."),
@@ -62,30 +62,37 @@ WIREFRAMES = [
                                                    mark("worker", "^$", "switch", 3, dx=-30), mark("worker", "^Open chat$", "btn", 4)],
               [(1, "Give a task: now, tonight, every weekday or at a time you pick."),
                (2, "Its model, or the workspace’s default; its voice and department."),
-               (3, "Tools, one switch each: read files, write files, the web, a browser, commands. Commands ask before every run."),
+               (3, "Tools, one switch each: read files, write files, the web, a browser, commands. Commands ask before every run. Under each switch: which actions are allowed and which ask you first."),
                (4, "Open its chat, or start a new one.")],
               "Each worker gets only what you switch on."),
     annotated("give", "W5 · Give a task", [mark("give", "^Every weekday 9:00$", "pill", 1), mark("give", "^Schedule$", "btn", 2)],
               [(1, "When: Now, Tonight, Every weekday 9:00, or Pick a time… Each becomes an engine job (at a time, or a cron expression with your time zone)."),
                (2, "Schedule (or Run now). The result arrives in the Inbox.")],
               "A task is a scheduled job in the engine."),
-    annotated("drive", "W6 · Connections · Google Drive", [mark("drive", "^Google Drive", "cx-tile", 1), mark("drive", "^Disconnect$", "btn", 2)],
+    annotated("analytics", "W6 · Analytics", [mark("analytics", "^Team$", "pill", 1), mark("analytics", "^See day", "", 2), mark("analytics", "^See what$", "", 3), mark("analytics", "^Give to a worker$", "btn", 4)],
+              [(1, "Overview, Team, then one tab per department. Team counts the same runs, worker by worker."),
+               (2, "The selected day: what was done, what failed and why. See day opens its runs."),
+               (3, "What waits on you, and the week’s estimated AI cost."),
+               (4, "Hand a problem to a worker: you review the task before it is created.")],
+              "Where the week’s work went, counted from the run log."),
+    annotated("connections", "W7 · Settings · Connections", [mark("connections", "^Google Drive", "cx-tile", 1), mark("connections", "^Browse Marketplace$", "btn", 2), mark("connections", "^Connect a tool to a worker$", "btn", 3)],
               [(1, "Each tool says who has it. Drive here is Bookkeeper’s alone."),
-               (2, "The sheet lists what it lets a worker do and what it never does, and disconnects in one click. Keys and sign-ins stay on this Mac, in Guild’s engine.")],
-              "A connection is given to one worker at a time."),
-    annotated("chief", "W7 · Chief of Staff", [mark("chief", "^Approve$", "btn", 1), mark("chief", "^Not now$", "btn", 2), mark("chief", "^Talk$", "btn", 3)],
+               (2, "Marketplace: every tool Guild Lab knows, by kind, with the ones not available yet marked."),
+               (3, "Connect a tool and choose its worker. Its sheet lists what it lets a worker do and what it never does, and disconnects in one click. Keys and sign-ins stay on this Mac, in Guild Lab’s engine.")],
+              "You choose which workers can use each tool."),
+    annotated("chief", "W8 · Chief of Staff", [mark("chief", "^Approve$", "btn", 1), mark("chief", "^Not now$", "btn", 2), mark("chief", "^Talk$", "btn", 3)],
               [(1, "Chief proposes a worker or a task as a card. Nothing is created until you click Approve."),
                (2, "Not now, or Reply to shape it."),
                (3, "Talk: a voice call with Chief. A voice never approves anything.")],
               "Chief runs your team; you decide."),
-    annotated("watch", "W8 · A worker’s chat with Watch", [mark("watch", "^Take over$", "btn", 1), mark("watch", "^Stop$", "btn", 2)],
+    annotated("watch", "W9 · A worker’s chat with Watch", [mark("watch", "^Take over$", "btn", 1), mark("watch", "^Stop$", "btn", 2)],
               [(1, "Watch the worker’s own browser live; Take over to click and type yourself, then hand it back."),
                (2, "Stop a reply at any time.")],
-              "Workers browse in Guild’s own browser."),
+              "Workers browse in Guild Lab’s own browser."),
 ]
 
 FLOWS = [
-    flow("F1 · First run", "From opening Guild to a working Chief of Staff, in about a minute.",
+    flow("F1 · First run", "From opening Guild Lab to a working Chief of Staff, in about two minutes. A few steps between these (connect, pick a model, about you) are not drawn.",
          [("setup-welcome", "^Set up my team$", "btn", "Set up my team"), ("setup-pick", "ChatGPT", "cx-tile", "ChatGPT"),
           ("setup-ready", "^Start$", "btn", "Start"), ("today", None, "", "")]),
     flow("F2 · Hire a worker and give it work", "Make a worker yourself, check its tools, and schedule its first task.",

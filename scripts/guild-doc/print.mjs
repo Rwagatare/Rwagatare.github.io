@@ -49,7 +49,7 @@ try {
     await send('Runtime.evaluate', { expression: 'document.fonts.ready', awaitPromise: true });
 
     const footer = `<div style="width:100%;font:7.5px -apple-system,Helvetica,Arial,sans-serif;color:#6b7280;padding:0 14mm;display:flex;justify-content:space-between">
-        <span>Guild · Technical overview</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
+        <span>Guild Lab · Technical overview</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
     const { data } = await send('Page.printToPDF', {
         preferCSSPageSize: true,
         printBackground: true,

@@ -1,4 +1,4 @@
-"""Low-fidelity wireframes of Guild's screens, drawn from the real page's layout.
+"""Low-fidelity wireframes of Guild Lab's screens, drawn from the real page's layout.
 
 layout.json comes from the shoot (guild-intro-video tools/shoot/shoot-site.mjs, SITE_MODE=light): for each
 1240×800 window, where every card, button, field, switch, face and line of text sits. The wireframe keeps
@@ -37,7 +37,7 @@ for _g in GEO.values():
 SHOT = {
     "today": "today", "inbox": "inbox-1", "inbox-approved": "inbox-1-done", "brief": "brief-2",
     "workers": "workers-2", "add-worker": "aw-filled-win", "worker": "bk-on", "give": "give-win",
-    "connections": "cx", "drive": "cx-open", "chief": "chief-1", "chief-approved": "chief-2",
+    "analytics": "analytics", "connections": "cx", "drive": "cx-open", "chief": "chief-1", "chief-approved": "chief-2",
     "watch": "watch", "take-over": "watch-you", "looks": "look-site",
     "setup-welcome": "ob-welcome-win", "setup-pick": "ob-pick-win", "setup-ready": "ob-ready-win",
 }
@@ -67,7 +67,7 @@ def _layer(wf, L):
     boxes = sorted((b for b in wf["boxes"] if b["L"] == L), key=lambda b: -b["w"] * b["h"])
     for b in boxes:
         r = min(b["rad"], 14)
-        fill = FILL if b.get("sel") else ("#fff" if L == 1 and b["w"] * b["h"] > 60000 else "none")
+        fill = FILL if b.get("sel") else ("#fff" if L and b["w"] * b["h"] > 60000 else "none")
         out.append(f'<rect x="{b["x"]:.1f}" y="{b["y"]:.1f}" width="{b["w"]:.1f}" height="{b["h"]:.1f}" rx="{r}" fill="{fill}" stroke="{LINE}" stroke-width="1.2"/>')
     for t in (t for t in wf["text"] if t["L"] == L):
         fs = t["fs"]
@@ -114,9 +114,10 @@ def wireframe(screen, *, marks=(), click=None, width="100%", frame=True):
     parts = [f'<svg class="wf" viewBox="0 0 {W} {H}" width="{width}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{e(screen)} wireframe">',
              f'<rect width="{W}" height="{H}" fill="#fff"/>']
     parts += _layer(wf, 0)
-    if any(x["L"] == 1 for k in ("boxes", "btns", "text") for x in wf[k]):
-        parts.append(f'<rect width="{W}" height="{H}" fill="#0b1220" fill-opacity=".07"/>')
-        parts += _layer(wf, 1)
+    for layer in (1, 2):  # a dialog over the page, and a sheet over the dialog
+        if any(x["L"] == layer for k in ("boxes", "btns", "text") for x in wf[k]):
+            parts.append(f'<rect width="{W}" height="{H}" fill="#0b1220" fill-opacity=".07"/>')
+            parts += _layer(wf, layer)
     if click:
         c = click
         parts.append(f'<rect x="{c["x"] - 5:.1f}" y="{c["y"] - 5:.1f}" width="{c["w"] + 10:.1f}" height="{c["h"] + 10:.1f}" rx="10" fill="{ACCENT}" fill-opacity=".1" stroke="{ACCENT}" stroke-width="3.5"/>')
