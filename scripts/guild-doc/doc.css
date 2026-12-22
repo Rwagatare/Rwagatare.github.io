@@ -1,4 +1,4 @@
-/* Guild technical overview. A4 portrait for prose; named landscape pages for wireframes and wireflows. */
+/* Guild Lab technical overview. A4 portrait for prose; named landscape pages for wireframes and wireflows. */
 @page { size: A4; margin: 18mm 18mm 20mm; }
 @page wide { size: A4 landscape; margin: 12mm 14mm 16mm; }
 @page cover { margin: 0; }

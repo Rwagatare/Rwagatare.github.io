@@ -38,21 +38,21 @@ DEFS = (f'<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidt
 
 def architecture():
     W, H = 1000, 600
-    s = [f'<svg viewBox="0 0 {W} {H}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guild architecture">', DEFS]
+    s = [f'<svg viewBox="0 0 {W} {H}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guild Lab architecture">', DEFS]
     s.append(f'<rect x="8" y="8" width="672" height="584" rx="14" fill="{TINT}" stroke="{SOFT}" stroke-width="1.2" stroke-dasharray="7 6"/>')
     s.append(f'<text x="24" y="34" font-family="{MONO}" font-size="11" letter-spacing=".08em" fill="{SOFT}">YOUR MAC</text>')
     # The app, with the page inside it
-    s.append(_box(28, 48, 290, 528, "Guild.app", sub="SWIFT · macOS 14+"))
+    s.append(_box(28, 48, 290, 528, "Guild Lab.app", sub="SWIFT · macOS 14+"))
     for i, ln in enumerate(["Window, or a compact panel at the notch", "Menu-bar item and a global shortcut", "Lock: Touch ID or the Mac's password", "Voice: calls and “Hey Chief” on device", "Updates"]):
         s.append(f'<text x="42" y="{120 + i * 19}" font-family="{FONT}" font-size="12.5" fill="{MID}">{e(ln)}</text>')
     s.append(_box(44, 236, 258, 322, "The page", ["One WKWebView: the whole UI", "Views: pure functions → HTML", "One store (the workspace)", "One Gateway connection", "Every reply checked by strict", "  TypeBox decoders", "Content-Security-Policy: loopback", "  sockets only, no remote code"],
                   fill=TINT, sub="TYPESCRIPT · ESBUILD"))
     s.append(f'<text x="58" y="540" font-family="{MONO}" font-size="10" fill="{SOFT}">webkit.messageHandlers.guild ⇄ guildHost</text>')
     # The engine
-    s.append(_box(400, 48, 264, 528, "Guild's engine", sub="OPENCLAW 2026.11.3 · PINNED"))
+    s.append(_box(400, 48, 264, 528, "Guild Lab's engine", sub="OPENCLAW 2026.11.3 · PINNED"))
     for i, ln in enumerate(["Gateway: loopback only, token,", "  device pairing (Ed25519)", "Agents: the Chief of Staff", "  and each worker", "Scheduler: tasks as jobs", "Sessions: chats and task runs", "Approvals held until you click", "Sign-ins and keys, in its folder", "Runs on its bundled Node"]):
         s.append(f'<text x="414" y="{120 + i * 19}" font-family="{FONT}" font-size="12.5" fill="{MID}">{e(ln)}</text>')
-    s.append(_box(414, 300, 234, 160, "Guild's plugins", ["Browser gate: acting asks first", "Its own headless browser", "Google: sign-in + MCP bridge", "Channel access", "Engine log (capped)"], fill=TINT, tsize=13.5))
+    s.append(_box(414, 296, 234, 170, "Guild Lab's plugins", ["Permissions: outside changes ask", "Browser gate: acting asks first", "Its own headless browser", "Google: sign-in + MCP bridge", "Analytics' daily record", "Voice · channel access · log"], fill=TINT, tsize=13.5))
     s.append(_box(414, 476, 234, 82, "Workers' browser", ["Its own profile, never your Chrome", "Watch live; take over in the app"], fill=TINT, tsize=13.5))
     # Links between them
     s.append(_arrow(302, 330, 414, 330, "WebSocket\nloopback\nprotocol 4", both=True, dy=-40))
@@ -61,7 +61,7 @@ def architecture():
     s.append(f'<text x="712" y="34" font-family="{MONO}" font-size="11" letter-spacing=".08em" fill="{SOFT}">OUTSIDE · ONLY WHAT YOU CONNECT</text>')
     s.append(_box(712, 48, 280, 120, "The AI you pick", ["ChatGPT (sign in), Claude, Gemini,", "Grok, OpenRouter and more (key)", "The thinking happens here"]))
     s.append(_box(712, 188, 280, 100, "Google", ["Gmail, Drive, Calendar through", "Google's hosted MCP servers"]))
-    s.append(_box(712, 308, 280, 82, "Channels", ["e.g. Telegram, to reach Chief"]))
+    s.append(_box(712, 308, 280, 82, "Channels", ["e.g. Telegram, to reach a worker"]))
     s.append(_box(712, 410, 280, 82, "The web", ["Sites a worker opens in its browser"]))
     for y in (108, 238, 349):
         s.append(_arrow(664, y, 712, y))
@@ -72,7 +72,7 @@ def architecture():
 
 def data_model():
     W, H = 1000, 335
-    s = [f'<svg viewBox="0 0 {W} {H}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guild data model">', DEFS]
+    s = [f'<svg viewBox="0 0 {W} {H}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guild Lab data model">', DEFS]
     def ent(x, y, w, name, engine, fields):
         h = 52 + 18 * len(fields)
         out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="#fff" stroke="{INK}" stroke-width="1.3"/>',
@@ -83,7 +83,7 @@ def data_model():
             out.append(f'<text x="{x + 12}" y="{y + 60 + i * 18}" font-family="{MONO}" font-size="11" fill="{MID}">{e(f)}</text>')
         return "".join(out)
     s.append(ent(10, 10, 220, "Worker", "engine: agent", ["id, name, model", "AGENTS.md  its job", "IDENTITY.md  department", "tools.alsoAllow / deny"]))
-    s.append(ent(10, 200, 220, "Chief of Staff", "engine: agent “chief”", ["agent:chief:main", "USER.md  you, the workspace", "acts on nothing itself"]))
+    s.append(ent(10, 200, 220, "Chief of Staff", "engine: agent “chief”", ["agent:chief:main", "USER.md  you, the company", "acts on nothing itself"]))
     s.append(ent(300, 10, 220, "Task", "engine: cron job", ["schedule: at | cron + tz", "now = at +2 s", "weekdays = 1-5", "isolated agent turn"]))
     s.append(ent(300, 200, 220, "Chat", "engine: session", ["agent:<worker>:<rest>", "messages, model, thinking"]))
     s.append(ent(590, 10, 200, "Run", "engine: cron run", ["status ok | error", "session", "agent:<w>:cron:<job>"]))
@@ -106,29 +106,29 @@ def data_model():
 
 def sitemap():
     W, H = 1000, 360
-    s = [f'<svg viewBox="0 0 {W} {H}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guild sitemap">', DEFS]
+    s = [f'<svg viewBox="0 0 {W} {H}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guild Lab sitemap">', DEFS]
     def node(x, y, w, t, sub="", fill="#fff", size=13):
         out = f'<rect x="{x}" y="{y}" width="{w}" height="{46 if sub else 34}" rx="8" fill="{fill}" stroke="{INK}" stroke-width="1.3"/>' \
               f'<text x="{x + w / 2}" y="{y + 21}" text-anchor="middle" font-family="{FONT}" font-size="{size}" font-weight="600" fill="{INK}">{e(t)}</text>'
         if sub:
             out += f'<text x="{x + w / 2}" y="{y + 37}" text-anchor="middle" font-family="{MONO}" font-size="9.5" fill="{SOFT}">{e(sub)}</text>'
         return out
-    s.append(node(420, 10, 160, "Guild window", "sidebar", TINT))
+    s.append(node(420, 10, 160, "Guild Lab window", "sidebar", TINT))
     cols = [("Chief of Staff", "chat + proposals"), ("Today", "desk · team · week"), ("Inbox", "needs you · done"), ("Workers", "your team"),
-            ("Connections", "apps and channels"), ("Worker chats", "chat · Watch"), ("Settings", "look · models")]
+            ("Analytics", "done · failed · cost"), ("Worker chats", "chat · Watch"), ("Settings", "look · connections")]
     xs = [10 + i * 140 for i in range(7)]
     for (t, sub), x in zip(cols, xs):
         s.append(f'<path d="M500 56 V 74 H {x + 63} V 96" fill="none" stroke="{SOFT}" stroke-width="1.2"/>')
         s.append(node(x, 96, 126, t, sub))
-    kids = {0: ["Approve / Not now", "Ask for a worker"], 1: ["Approve · Deny", "This week chart"], 2: ["Approval card", "Morning brief"],
-            3: ["Add a worker", "A worker's page", "Give a task"], 4: ["Tool sheet", "Give to a worker"], 5: ["Watch live", "Take over"],
-            6: ["Appearance", "Models · Voice", "Data and privacy"]}
+    kids = {0: ["Approve / Not now", "Ask for a worker"], 1: ["Approve · Deny", "This week"], 2: ["Approval card", "Morning brief"],
+            3: ["Add a worker", "A worker's page", "Give a task"], 4: ["Overview · Team", "Departments", "Give to a worker"], 5: ["Watch live", "Take over"],
+            6: ["Connections", "Models · Voice", "Data and privacy"]}
     for i, items in kids.items():
         for j, t in enumerate(items):
             y = 172 + j * 44
             s.append(f'<path d="M{xs[i] + 63} {y - 14 if j else 142} V {y}" fill="none" stroke="{SOFT}" stroke-width="1.2"/>')
             s.append(node(xs[i], y, 126, t, size=12))
-    s.append(node(10, 310, 300, "First run: Welcome → Pick your AI → Ready", fill=TINT))
+    s.append(node(10, 310, 300, "First run: AI → model → you → your team", fill=TINT))
     s.append(node(340, 310, 330, "Notch panel: Today · Inbox · Workers · Chief", fill=TINT))
     s.append(node(700, 310, 290, "Menu bar · ⌥Space to talk · “Hey Chief”", fill=TINT))
     s.append("</svg>")

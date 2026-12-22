@@ -13,7 +13,7 @@ const GuildDemo = lazy(() => import('./demos/GuildDemo'));
 import { BridgePreview, BrowserPreview, PhonesPreview, RivetPreview } from './demos/Previews';
 import './Work.css';
 
-// Guild's card in the grid: its Today, in the site's theme.
+// Guild Lab's card in the grid: its Today, in the site's theme.
 const GuildPreview = () => <BrowserPreview src={`/projects/guild/today-${useSiteTheme()}-800.webp`} />;
 
 const projects = [
@@ -102,30 +102,33 @@ const projects = [
     {
         id: 'guild',
         kicker: 'Now building · Mac app',
-        title: 'Guild',
+        title: 'Guild Lab',
         teaser: 'A small team of AI workers on your Mac. Your crew does the work; you make the calls.',
         cta: 'Try the app',
-        pitch: 'A Mac app for running a small team of AI workers, led by a Chief of Staff. Workers do real work and report to one Inbox, and anything risky waits for your approval. Use it below on the app’s real screens: its sidebar and buttons work. Or run the setup, or watch the 99-second film.',
+        pitch: 'A Mac app for running a small team of AI workers, led by a Chief of Staff. Workers do real work and report to one Inbox, and anything risky waits for your approval. Use it below on the app’s real screens: its sidebar and buttons work. Or run the setup, or watch the 86-second film.',
         impact: [['1 Inbox', 'for the whole team'], ['You', 'approve anything risky']],
         stack: ['Swift', 'TypeScript', 'JavaScript', 'OpenClaw', 'Node.js'],
         notes: [
             'Founder / Product Lead: one person safely running a team of AI workers.',
-            'The 7 stable releases so far were private, by invitation only. A public release is coming.',
-            'Shipped 7 stable releases in 18 days (181 merged PRs), building with Claude Code.',
-            'Documented 45 dated design decisions in a handover wiki and built an eval workflow of 17 synthetic expense claims.',
+            'Not released to the public yet: the 7 stable releases so far are private, by invitation only.',
+            '271 merged PRs in about five weeks, building with Claude Code and Codex.',
+            'Documented more than 45 dated design decisions in a handover wiki and built an eval workflow of 17 synthetic expense claims.',
             'The Chief of Staff proposes work as cards, such as a new worker or a task. Nothing it proposes runs until you approve it.',
-            'Each worker gets only the tools and connections you give it. Google Drive given to Bookkeeper can be used by Bookkeeper alone.',
-            'Workers browse the web in Guild’s own browser. Watch live, or take over, click and type yourself, then hand it back.',
-            'Chief’s eyes sit either side of the MacBook notch and follow your pointer. Hover to see what needs you, or say “Hey Chief”.',
+            'An approval says why the worker is asking and what the risk is. Your answer goes straight back to it.',
+            'Each worker gets only the tools you switch on, and each action is either allowed or asks you first. Google Drive given to Bookkeeper can be used by Bookkeeper alone.',
+            'A worker with Gmail can read your mail and draft replies. Sending always asks you first.',
+            'Analytics shows where the work went: tasks done and failed, what waits on you and the estimated AI cost, by worker and by department.',
+            'Workers browse the web in Guild Lab’s own browser. Watch live, or take over, click and type yourself, then hand it back.',
+            'Chief’s eyes sit either side of the MacBook notch and follow your pointer. Hover to see what needs you, or turn on “Hey Chief” to call by voice.',
             'It runs its own pinned engine (OpenClaw) on your Mac, in its own folder. The thinking comes from the AI you pick.',
         ],
         links: [
-            { label: 'Download for Mac · Coming soon', soon: true },
+            { label: 'Mac app · Not released yet', soon: true },
             { label: 'Full-screen film', href: '/projects/guild/guild-intro.mp4', icon: 'out' },
-            { label: 'Technical overview (PDF)', href: '/projects/guild/guild-technical-overview.pdf', icon: 'file', download: 'Guild technical overview.pdf' },
+            { label: 'Technical overview (PDF)', href: '/projects/guild/guild-technical-overview.pdf', icon: 'file', download: 'Guild Lab technical overview.pdf' },
         ],
         Preview: GuildPreview,
-        Demo: () => <GuildDemo film="/projects/guild/guild-intro.mp4" poster="/projects/guild/poster.webp" />,
+        Demo: () => <GuildDemo film="/projects/guild/guild-intro.mp4" captions="/projects/guild/guild-intro.en.vtt" poster="/projects/guild/poster.webp" />,
     },
     {
         id: 'rivetfields',
@@ -187,8 +190,9 @@ const Sheet = ({ project, onClose, onStep }) => {
     useEffect(() => {
         const onKey = (e) => {
             if (e.key === 'Escape') onClose();
-            const typing = e.target instanceof Element && e.target.closest('input, textarea, [contenteditable]');
-            if (typing) return;
+            // Text fields and a film use the arrow keys themselves.
+            const ownsArrows = e.target instanceof Element && e.target.closest('input, textarea, video, [contenteditable]');
+            if (ownsArrows) return;
             if (e.key === 'ArrowRight') onStep(1);
             if (e.key === 'ArrowLeft') onStep(-1);
         };
