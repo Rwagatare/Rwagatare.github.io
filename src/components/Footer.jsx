@@ -42,7 +42,11 @@ const Footer = () => {
 
                     <div className="ft-cell ft-motif">
                         <span className="ft-imigongo" aria-hidden="true" />
-                        <span className="ft-route">Kigali → Santa Barbara → Boston</span>
+                        <ol className="ft-way">
+                            <li>Kigali</li>
+                            <li>Santa Barbara</li>
+                            <li className="is-now">Boston</li>
+                        </ol>
                     </div>
 
                     <nav className="ft-cell ft-links" aria-label="Footer">
