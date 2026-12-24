@@ -7,7 +7,7 @@
 .bk-card {
   display: grid;
   grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
-  min-height: 384px;
+  min-height: 420px;
   border: 1px solid var(--label);
   border-radius: var(--r-box);
   box-shadow: 0 0 40px -8px var(--halo);

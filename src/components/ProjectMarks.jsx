@@ -47,3 +47,14 @@ export const SparkMark = () => (
 export const CraftMark = () => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.600 5l-3.200 14" /></svg>
 );
+
+// Community: people around a table, the sewing machines in the workspace, and a voice in a room.
+export const CircleMark = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3.4" /><circle cx="12" cy="4.400" r="1.900" /><circle cx="5.400" cy="16" r="1.900" /><circle cx="18.600" cy="16" r="1.900" /></svg>
+);
+export const SewingMark = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 19.500h18M5.500 19.500v-3h13v3M18.500 16.500v-10h-14v4.500h9.500v5.500M7.500 11v3" /><circle cx="18.500" cy="6.500" r="1.800" /></svg>
+);
+export const VoiceMark = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3M9 21h6" /></svg>
+);

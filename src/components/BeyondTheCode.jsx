@@ -1,46 +1,11 @@
 import { lazy, Suspense, useState } from 'react';
-import { community } from '../data/profile';
 import useScrollReveal from '../hooks/useScrollReveal';
 import Eyebrow from './Eyebrow';
-import GanzaPhotos from './GanzaPhotos';
-import useTilt from '../hooks/useTilt';
+import Community from './Community';
 import './BeyondTheCode.css';
 
 // Book notes load only when the Reading tab is opened.
 const Reading = lazy(() => import('./Reading'));
-
-const Community = () => {
-    const tilt = useTilt(1);
-    const { featured, highlight, roles } = community;
-
-    return (
-        <div className="cm">
-            <article className="cm-feature surface spotlight" onMouseMove={tilt.onMouseMove} onMouseLeave={tilt.onMouseLeave}>
-                <span className="cm-kicker">{featured.role} · {featured.period}</span>
-                <h3>{featured.title}</h3>
-                <p className="cm-place">{featured.place}</p>
-                <p className="cm-story">{featured.story}</p>
-                {featured.photos && <GanzaPhotos photos={featured.photos} variant="mini" />}
-            </article>
-
-            <article className="cm-stat surface spotlight" onMouseMove={tilt.onMouseMove} onMouseLeave={tilt.onMouseLeave}>
-                <span className="cm-kicker">{highlight.role} · {highlight.period}</span>
-                <strong>{highlight.value}</strong>
-                <p>{highlight.label}</p>
-            </article>
-
-            <ul className="cm-roles surface">
-                {roles.map((r) => (
-                    <li key={r.org}>
-                        <span className="cm-role">{r.role}</span>
-                        <span className="cm-org">{r.org}</span>
-                        <span className="cm-period">{r.period}</span>
-                    </li>
-                ))}
-            </ul>
-        </div>
-    );
-};
 
 const TABS = [
     { id: 'community', label: 'Community' },

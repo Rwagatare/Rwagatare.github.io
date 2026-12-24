@@ -63,18 +63,18 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.03em;
 }
 
-:is(.gal-title, .xp-role, .xp-edu h3, .cm-feature h3) {
+:is(.gal-title, .xp-role, .xp-edu h3) {
   font-weight: 300;
   letter-spacing: -0.02em;
 }
 
-:is(.gal-stat b, .work-impact dd, .cm-stat strong) {
+:is(.gal-stat b, .work-impact dd) {
   font-weight: 200;
   letter-spacing: -0.03em;
 }
 
 /* Small UI text stays at book weight so it holds up at 12–15px */
-:is(.chip, .xp-place, .gal-stat small, .work-impact dt, .contact-foot, .hero-now, .cm-place, .xp-edu-meta) {
+:is(.chip, .xp-place, .gal-stat small, .work-impact dt, .contact-foot, .hero-now, .xp-edu-meta) {
   font-weight: 400;
 }
 
@@ -566,7 +566,7 @@ h1, h2, h3, h4, h5, h6 {
   border-color: var(--line-strong);
 }
 
-:is(.gal-card, .xp-tile, .cm-feature, .cm-stat, .cm-roles, .sheet-next, .work-stage) {
+:is(.gal-card, .xp-tile, .sheet-next, .work-stage) {
   border-radius: var(--r-box);
 }
 
@@ -708,32 +708,8 @@ h1, h2, h3, h4, h5, h6 {
   border-top-color: var(--line);
 }
 
-/* ── Community: merged cells ── */
-.cm {
-  gap: 0;
-}
-
-.cm-stat,
-.cm-roles {
-  margin-left: -1px;
-}
-
-.cm-roles {
-  margin-top: -1px;
-}
-
-.cm-roles li {
-  border-bottom-color: var(--line);
-}
-
 @media (max-width: 820px) {
   .xp-bento > * + * {
-    margin-left: 0;
-    margin-top: -1px;
-  }
-
-  .cm-stat,
-  .cm-roles {
     margin-left: 0;
     margin-top: -1px;
   }
