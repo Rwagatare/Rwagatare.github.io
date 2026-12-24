@@ -27,3 +27,23 @@ export const DayMark = () => (
 export const CampusMark = () => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="6.5" y="3" width="11" height="18" rx="2.6" /><path d="m9.4 9 1.2 1.2L13 7.8M9.6 14h4.8M9.6 17h3" /></svg>
 );
+
+// The reading list's themes.
+export const ScalesMark = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v16M8 20h8M5 7h14M5 7l-2.6 6.2a2.8 2.8 0 0 0 5.2 0L5 7ZM19 7l-2.6 6.2a2.8 2.8 0 0 0 5.2 0L19 7Z" /></svg>
+);
+export const MindsMark = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="12" r="5.6" /><rect x="10.6" y="6.4" width="11" height="11.2" rx="2.4" /></svg>
+);
+export const CompassMark = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="5" r="1.8" /><path d="m11.2 6.7-5 13.3M12.8 6.7l5 13.3M7.6 15.6c2.8 1.7 6 1.7 8.8 0" /></svg>
+);
+export const OpenBookMark = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 6.600C10 5 7.200 4.600 3.500 4.800v13.400c3.700-.2 6.500.2 8.500 1.800 2-1.600 4.800-2 8.500-1.800V4.800C16.800 4.600 14 5 12 6.600ZM12 6.600V20" /></svg>
+);
+export const SparkMark = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3.500c.7 5.200 3.300 7.800 8.500 8.500-5.200.7-7.800 3.300-8.500 8.500-.7-5.200-3.300-7.800-8.500-8.500 5.200-.7 7.800-3.300 8.500-8.500Z" /></svg>
+);
+export const CraftMark = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.600 5l-3.200 14" /></svg>
+);

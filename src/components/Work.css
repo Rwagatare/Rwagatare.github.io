@@ -1,16 +1,4 @@
 /* ── Section header ── */
-.work-top {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.gal-arrows {
-  display: flex;
-  gap: 10px;
-  flex: none;
-}
 
 .gal-arrow {
   display: grid;
@@ -37,30 +25,6 @@
 }
 
 /* ── Horizontal gallery (full-bleed, snap, center focus) ── */
-.gal-track {
-  --card: min(620px, 78vw);
-  display: flex;
-  gap: clamp(16px, 2.5vw, 28px);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  padding: 24px calc((100% - var(--card)) / 2) 36px;
-  scrollbar-width: none;
-}
-
-.gal-track::-webkit-scrollbar {
-  display: none;
-}
-
-.gal-slide {
-  --focus: 1;
-  flex: 0 0 var(--card);
-  scroll-snap-align: center;
-  transform: scale(calc(0.9 + 0.1 * var(--focus)));
-  opacity: calc(0.45 + 0.55 * var(--focus));
-  transition: opacity 200ms linear;
-  will-change: transform;
-}
 
 .gal-card {
   display: flex;
@@ -246,22 +210,6 @@
   from {
     transform: scaleX(0);
   }
-}
-
-.gal-play {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--fill-2);
-  color: var(--label-2);
-  transition: background-color var(--dur-fast), color var(--dur-fast);
-}
-
-.gal-play:hover {
-  background: var(--fill);
-  color: var(--label);
 }
 
 /* ── Expanded sheet ── */
@@ -616,9 +564,6 @@
 }
 
 @media (max-width: 640px) {
-  .gal-arrows {
-    display: none;
-  }
 
   .gal-copy {
     padding: 18px 20px 22px;
@@ -643,10 +588,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gal-slide {
-    transform: none;
-    opacity: 1;
-  }
 
   /* Autoplay starts paused here; if played, keep the real timing. */
   .gal-dot i {

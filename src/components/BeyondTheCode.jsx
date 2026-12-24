@@ -74,16 +74,15 @@ const BeyondTheCode = () => {
                     </div>
                 </header>
 
-                {/* Community stays in the flow and sets the size; Reading is laid
-                    exactly over it, so switching tabs never moves the layout. */}
+                {/* The two lie on each other and the taller sets the size, so switching tabs never moves the layout. */}
                 <div className="beyond-panel">
                     <div className={`beyond-pane ${tab === 'community' ? 'is-active' : ''}`} inert={tab !== 'community'}>
                         <Community />
                     </div>
                     {readingLoaded && (
-                        <div className={`beyond-pane beyond-pane-over ${tab === 'reading' ? 'is-active' : ''}`} inert={tab !== 'reading'}>
+                        <div className={`beyond-pane ${tab === 'reading' ? 'is-active' : ''}`} inert={tab !== 'reading'}>
                             <Suspense fallback={null}>
-                                <Reading active={tab === 'reading'} />
+                                <Reading />
                             </Suspense>
                         </div>
                     )}
