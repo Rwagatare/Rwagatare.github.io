@@ -12,6 +12,7 @@ const PhoneGallery = lazy(() => import('./demos/PhoneGallery'));
 const GuildDemo = lazy(() => import('./demos/GuildDemo'));
 import { BridgePreview, BrowserPreview, PhonesPreview, RivetPreview } from './demos/Previews';
 import { BridgeMark, TeachableMark, MirrorMark, GuildMark, RivetMark } from './ProjectMarks';
+import StopLine from './StopLine';
 import './Work.css';
 import './WorkLine.css';
 
@@ -155,6 +156,7 @@ const projects = [
     },
 ];
 
+const stops = projects.map(({ id, short: name, Mark, now }) => ({ id, name, Mark, now }));
 const openable = projects.filter((p) => !p.href);
 const MORPH = 'project-morph';
 
@@ -404,15 +406,6 @@ const Work = () => {
         return () => window.removeEventListener('hashchange', fromHash);
     }, []);
 
-    const onKey = (e) => {
-        const to = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-        if (!to) return;
-        e.preventDefault();
-        const next = projects[(projects.indexOf(chosen) + to + projects.length) % projects.length];
-        setChosen(next);
-        document.getElementById(`pl-${next.id}`)?.focus();
-    };
-
     return (
         <section id="work" className="section work">
             <div className="container reveal" ref={headRef}>
@@ -423,29 +416,15 @@ const Work = () => {
                     </h2>
                 </header>
 
-                <div className="pl" role="tablist" aria-label="Projects" onKeyDown={onKey}>
-                    {projects.map((p) => {
-                        const on = p === chosen;
-                        return (
-                            <button
-                                key={p.id}
-                                id={`pl-${p.id}`}
-                                type="button"
-                                role="tab"
-                                aria-selected={on}
-                                aria-controls="pl-stage"
-                                tabIndex={on ? 0 : -1}
-                                className={`pl-stop ${p.now ? 'is-now' : ''}`}
-                                onClick={() => setChosen(p)}
-                            >
-                                <span className="pl-name">{p.short}</span>
-                                <span className="pl-mark" aria-hidden="true"><p.Mark /></span>
-                            </button>
-                        );
-                    })}
-                </div>
+                <StopLine
+                    label="Projects"
+                    stops={stops}
+                    chosen={chosen.id}
+                    onChoose={(id) => setChosen(projects.find((p) => p.id === id))}
+                    panel="pl-stage"
+                />
 
-                <div id="pl-stage" className="pl-stage" ref={stageRef} role="tabpanel" aria-labelledby={`pl-${chosen.id}`}>
+                <div id="pl-stage" className="pl-stage" ref={stageRef} role="tabpanel" aria-labelledby={`stop-${chosen.id}`}>
                     <Card key={chosen.id} project={chosen} onOpen={openProject} hidden={open?.id === chosen.id} />
                 </div>
             </div>

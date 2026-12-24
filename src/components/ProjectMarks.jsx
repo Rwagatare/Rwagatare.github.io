@@ -19,3 +19,11 @@ export const GuildMark = () => (
 export const RivetMark = () => (
     <svg viewBox="0 0 32 40" fill="currentColor"><path d="M4 4h16a8 8 0 0 1 8 8v4H16a4 4 0 0 0-4 4v16H4z" /><path d="M16 20h12v16H16z" opacity=".45" /></svg>
 );
+
+// Drawn for the work done there, not their logos.
+export const DayMark = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 18.5h18M6.5 18.5a5.5 5.5 0 0 1 11 0M12 5.5v3M4.6 9.6l2 2M19.4 9.6l-2 2" /></svg>
+);
+export const CampusMark = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="6.5" y="3" width="11" height="18" rx="2.6" /><path d="m9.4 9 1.2 1.2L13 7.8M9.6 14h4.8M9.6 17h3" /></svg>
+);

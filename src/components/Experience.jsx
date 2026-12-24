@@ -1,13 +1,27 @@
+import { useState } from 'react';
 import { experience, education, skills } from '../data/profile';
 import useScrollReveal from '../hooks/useScrollReveal';
 import Eyebrow from './Eyebrow';
 import useTilt from '../hooks/useTilt';
 import { ArrowUpRight } from './Icons';
+import StopLine from './StopLine';
+import { CampusMark, DayMark, RivetMark } from './ProjectMarks';
 import './Experience.css';
+import './ExperienceLine.css';
+
+// Through time, left to right, ending at now. The copy lists the newest first (data/profile.js).
+const line = {
+    Rivetfields: { id: 'job-rivetfields', name: 'Rivetfields', Mark: RivetMark, now: true },
+    'MIT RAISE / Day of AI': { id: 'job-raise', name: 'MIT RAISE / Day of AI', Mark: DayMark },
+    'Center for Applied Technology Lab (CATLAB)': { id: 'job-catlab', name: 'CATLAB, Westmont', Mark: CampusMark },
+};
+const jobs = experience.map((job) => ({ ...job, id: line[job.org].id })).reverse();
+const stops = jobs.map((job) => ({ ...line[job.org], meta: job.period }));
 
 const Experience = () => {
     const revealRef = useScrollReveal();
     const tilt = useTilt(1);
+    const [chosen, setChosen] = useState(stops.at(-1).id);
 
     return (
         <section id="experience" className="section">
@@ -19,14 +33,14 @@ const Experience = () => {
                     </h2>
                 </header>
 
-                <ol className="xp-list">
-                    {experience.map((job) => (
-                        <li key={job.org} className="xp-item reveal-child">
-                            <div className="xp-when">
-                                <span className="xp-period">{job.period}</span>
-                                <span className="xp-place">{job.place}</span>
-                            </div>
-                            <div className="xp-body">
+                <StopLine label="Jobs" stops={stops} chosen={chosen} onChoose={setChosen} panel="xp-stage" />
+
+                {/* Every job keeps its place, so the page under it never jumps as another is chosen. */}
+                <div id="xp-stage" className="xp-stage">
+                    {jobs.map((job) => (
+                        <article key={job.id} role="tabpanel" aria-labelledby={`stop-${job.id}`} className={`xp-card ${job.id === chosen ? 'is-on' : ''}`}>
+                            <div className="xp-about">
+                                <span className="work-kicker">{job.place}</span>
                                 <h3 className="xp-role">{job.role}</h3>
                                 <p className="xp-org">
                                     {job.href ? (
@@ -34,27 +48,27 @@ const Experience = () => {
                                             {job.org} <ArrowUpRight size={11} />
                                         </a>
                                     ) : job.org}
-                                    <span className="xp-summary"> — {job.summary}</span>
                                 </p>
-                                <ul className="xp-points">
-                                    {job.points.map((p) => <li key={p}>{p}</li>)}
-                                </ul>
+                                <p className="xp-summary">{job.summary}</p>
                                 <div className="xp-foot">
                                     <div className="xp-tags">
                                         {job.tags.map((t) => <span key={t} className="chip">{t}</span>)}
                                     </div>
                                     {job.see && (
                                         <div className="xp-see">
-                                            {job.see.map((s) => (
-                                                <a key={s.href + s.label} href={s.href} className="link-more">{s.label}</a>
+                                            {job.see.map((l) => (
+                                                <a key={l.href + l.label} href={l.href} className="link-more">{l.label}</a>
                                             ))}
                                         </div>
                                     )}
                                 </div>
                             </div>
-                        </li>
+                            <ul className="xp-points">
+                                {job.points.map((p) => <li key={p}>{p}</li>)}
+                            </ul>
+                        </article>
                     ))}
-                </ol>
+                </div>
 
                 <div className="xp-bento">
                     <article className="xp-tile xp-edu surface spotlight reveal-child" onMouseMove={tilt.onMouseMove} onMouseLeave={tilt.onMouseLeave}>
