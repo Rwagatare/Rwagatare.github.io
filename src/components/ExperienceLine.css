@@ -62,6 +62,11 @@
   gap: 14px;
 }
 
+/* The school's right half: each honor on its own row. */
+.xp-card .xp-honors { display: grid; padding: 12px 34px; }
+.xp-honors li { display: flex; align-items: center; gap: 14px; font-size: 20px; font-weight: 300; }
+.xp-honors li + li { border-top: 1px solid var(--line); }
+
 /* The line and the card fit a laptop's window, as in Work. */
 @media (min-width: 821px) {
   #experience { padding-top: 64px; }
@@ -75,4 +80,6 @@
   .xp-about { padding: 24px 22px; border-right: 0; border-bottom: 1px solid var(--line); }
   .xp-about .xp-foot { padding-top: 20px; }
   .xp-card .xp-points { padding: 22px; }
+  .xp-card .xp-honors { padding: 6px 22px; }
+  .xp-honors li { padding: 12px 0; font-size: 17px; }
 }

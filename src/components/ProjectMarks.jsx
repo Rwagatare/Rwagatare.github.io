@@ -27,6 +27,9 @@ export const DayMark = () => (
 export const CampusMark = () => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="6.5" y="3" width="11" height="18" rx="2.6" /><path d="m9.4 9 1.2 1.2L13 7.8M9.6 14h4.8M9.6 17h3" /></svg>
 );
+export const SchoolMark = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5 2.500 9.500 12 14l9.500-4.500L12 5ZM6.500 11.500v4.700c3.300 2.400 7.700 2.400 11 0v-4.700M21.500 9.500v5.500" /></svg>
+);
 
 // The reading list's themes.
 export const ScalesMark = () => (
