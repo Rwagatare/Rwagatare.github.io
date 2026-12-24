@@ -11,7 +11,9 @@ const BrowserDemo = lazy(() => import('./demos/BrowserDemo'));
 const PhoneGallery = lazy(() => import('./demos/PhoneGallery'));
 const GuildDemo = lazy(() => import('./demos/GuildDemo'));
 import { BridgePreview, BrowserPreview, PhonesPreview, RivetPreview } from './demos/Previews';
+import { BridgeMark, TeachableMark, MirrorMark, GuildMark, RivetMark } from './ProjectMarks';
 import './Work.css';
+import './WorkLine.css';
 
 // Guild Lab's card in the grid: its Today, in the site's theme.
 const GuildPreview = () => <BrowserPreview src={`/projects/guild/today-${useSiteTheme()}-800.webp`} />;
@@ -19,6 +21,8 @@ const GuildPreview = () => <BrowserPreview src={`/projects/guild/today-${useSite
 const projects = [
     {
         id: 'bridge',
+        short: 'WhatsApp Bridge',
+        Mark: BridgeMark,
         kicker: 'In production · Ghana & Rwanda',
         title: 'Playlab WhatsApp Bridge',
         teaser: 'AI tutors on the one app every teacher already has.',
@@ -40,6 +44,8 @@ const projects = [
     },
     {
         id: 'teachable',
+        short: 'Teachable Machine',
+        Mark: TeachableMark,
         kicker: 'Deployed · MIT RAISE / Day of AI',
         title: 'Teachable Machine v3',
         teaser: 'Train a model on your webcam, entirely in your browser. Works offline.',
@@ -72,6 +78,8 @@ const projects = [
     },
     {
         id: 'mirrorme',
+        short: 'MirrorMe',
+        Mark: MirrorMark,
         kicker: 'Open source · Local-first',
         title: 'MirrorMe',
         teaser: 'A planner whose AI never leaves your laptop. $0 forever.',
@@ -101,6 +109,9 @@ const projects = [
     },
     {
         id: 'guild',
+        short: 'Guild Lab',
+        Mark: GuildMark,
+        now: true,
         kicker: 'Now building · Mac app',
         title: 'Guild Lab',
         teaser: 'A small team of AI workers on your Mac. Your crew does the work; you make the calls.',
@@ -132,6 +143,9 @@ const projects = [
     },
     {
         id: 'rivetfields',
+        short: 'Rivetfields',
+        Mark: RivetMark,
+        now: true,
         kicker: 'Now building · Co-founder',
         title: 'Rivetfields',
         teaser: 'RL environments, frontier-distilled benchmarks, and private inference in your own cloud.',
@@ -339,87 +353,13 @@ const Card = ({ project, onOpen, hidden }) => {
 
 const Work = () => {
     const headRef = useScrollReveal();
-    const trackRef = useRef(null);
-    const [active, setActive] = useState(0);
+    const stageRef = useRef(null);
     const [open, setOpen] = useState(projectFromHash);
+    const [chosen, setChosen] = useState(() => projectFromHash() ?? projects[0]);
 
-    // Autoplay: the active dot fills up, then the next project slides in.
-    // Pauses for hover, touch, keyboard focus, an open sheet, off-screen,
-    // hidden tabs, reduced motion, or the visitor's own pause button.
-    const [inView, setInView] = useState(false);
-    const [hovering, setHovering] = useState(false);
-    const [focused, setFocused] = useState(false);
-    const [held, setHeld] = useState(false);
-    const [tabHidden, setTabHidden] = useState(false);
-    const [userPaused, setUserPaused] = useState(() => reduceMotion());
-    const holdTimer = useRef(0);
-    const running = inView && !open && !hovering && !focused && !held && !tabHidden && !userPaused;
+    const cardEl = () => stageRef.current?.querySelector('[data-project]');
 
-    useEffect(() => {
-        const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.5 });
-        io.observe(trackRef.current);
-        const onVis = () => setTabHidden(document.hidden);
-        document.addEventListener('visibilitychange', onVis);
-        const timer = holdTimer.current;
-        return () => {
-            io.disconnect();
-            document.removeEventListener('visibilitychange', onVis);
-            clearTimeout(timer);
-        };
-    }, []);
-
-    const holdAfterTouch = () => {
-        setHeld(true);
-        clearTimeout(holdTimer.current);
-        holdTimer.current = setTimeout(() => setHeld(false), 7000);
-    };
-
-    // Focus effect: scale/fade slides by distance from the track's center.
-    useEffect(() => {
-        const track = trackRef.current;
-        let raf = 0;
-        const update = () => {
-            raf = 0;
-            const mid = track.scrollLeft + track.clientWidth / 2;
-            let best = 0;
-            let bestDist = Infinity;
-            [...track.children].forEach((slide, i) => {
-                const center = slide.offsetLeft + slide.offsetWidth / 2;
-                const dist = Math.abs(center - mid);
-                const f = Math.max(0, 1 - dist / (slide.offsetWidth * 1.1));
-                slide.style.setProperty('--focus', f.toFixed(3));
-                if (dist < bestDist) {
-                    bestDist = dist;
-                    best = i;
-                }
-            });
-            setActive(best);
-        };
-        const onScroll = () => {
-            if (!raf) raf = requestAnimationFrame(update);
-        };
-        update();
-        track.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onScroll);
-        return () => {
-            cancelAnimationFrame(raf);
-            track.removeEventListener('scroll', onScroll);
-            window.removeEventListener('resize', onScroll);
-        };
-    }, []);
-
-    const cardEl = (id) => trackRef.current?.querySelector(`[data-project="${id}"]`);
-
-    const goTo = useCallback((i) => {
-        const track = trackRef.current;
-        const slide = track.children[Math.max(0, Math.min(projects.length - 1, i))];
-        track.scrollTo({
-            left: slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2,
-            behavior: reduceMotion() ? 'auto' : 'smooth',
-        });
-    }, []);
-
-    const openProject = useCallback((project, el = cardEl(project.id)) => {
+    const openProject = useCallback((project, el = cardEl()) => {
         history.replaceState(null, '', `#project-${project.id}`);
         if (el) el.style.viewTransitionName = MORPH;
         transition(() => {
@@ -428,10 +368,10 @@ const Work = () => {
         });
     }, []);
 
+    // The card is already the project that was open, also after stepping through others.
     const close = useCallback(() => {
-        const id = open?.id;
         history.replaceState(null, '', '#work');
-        const el = cardEl(id);
+        const el = cardEl();
         transition(() => {
             setOpen(null);
             if (el) el.style.viewTransitionName = MORPH;
@@ -440,97 +380,74 @@ const Work = () => {
         setTimeout(() => {
             if (el) el.style.viewTransitionName = '';
         }, 700);
-        const i = projects.findIndex((p) => p.id === id);
-        if (i >= 0) goTo(i);
-    }, [open, goTo]);
+    }, []);
 
     const step = useCallback((dir) => {
         const i = openable.indexOf(open);
         const next = openable[(i + dir + openable.length) % openable.length];
         history.replaceState(null, '', `#project-${next.id}`);
         setOpen(next);
+        setChosen(next);
     }, [open]);
 
-    // Deep links: #project-<id> (hero stats, experience links).
+    // Deep links: #project-<id> (experience links).
     useEffect(() => {
-        const initial = projectFromHash();
-        if (initial) {
-            document.getElementById('work')?.scrollIntoView({ behavior: 'auto' });
-            goTo(projects.indexOf(initial));
-        }
+        if (projectFromHash()) document.getElementById('work')?.scrollIntoView({ behavior: 'auto' });
         const fromHash = () => {
             const project = projectFromHash();
             if (!project) return;
             document.getElementById('work')?.scrollIntoView({ behavior: 'auto' });
-            goTo(projects.indexOf(project));
+            setChosen(project);
             setOpen(project);
         };
         window.addEventListener('hashchange', fromHash);
         return () => window.removeEventListener('hashchange', fromHash);
-    }, [goTo]);
+    }, []);
+
+    const onKey = (e) => {
+        const to = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!to) return;
+        e.preventDefault();
+        const next = projects[(projects.indexOf(chosen) + to + projects.length) % projects.length];
+        setChosen(next);
+        document.getElementById(`pl-${next.id}`)?.focus();
+    };
 
     return (
         <section id="work" className="section work">
-            <div className="container">
-                <header className="section-head work-top reveal" ref={headRef}>
-                    <div>
-                        <Eyebrow>Selected work</Eyebrow>
-                        <h2 className="section-title">
-                            <span className="mark">Try it.</span>
-                        </h2>
-                    </div>
-                    <div className="gal-arrows">
-                        <button className="gal-arrow" onClick={() => goTo(active - 1)} disabled={active === 0} aria-label="Previous project">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
-                        </button>
-                        <button className="gal-arrow" onClick={() => goTo(active + 1)} disabled={active === projects.length - 1} aria-label="Next project">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
-                        </button>
-                    </div>
+            <div className="container reveal" ref={headRef}>
+                <header className="section-head">
+                    <Eyebrow>Selected work</Eyebrow>
+                    <h2 className="section-title">
+                        <span className="mark">Try it.</span>
+                    </h2>
                 </header>
-            </div>
 
-            <ul
-                className="gal-track"
-                ref={trackRef}
-                aria-label="Projects"
-                onPointerEnter={(e) => e.pointerType === 'mouse' && setHovering(true)}
-                onPointerLeave={() => setHovering(false)}
-                onTouchStart={holdAfterTouch}
-                onFocus={() => setFocused(true)}
-                onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocused(false)}
-            >
-                {projects.map((p) => (
-                    <li key={p.id} className="gal-slide">
-                        <Card project={p} onOpen={openProject} hidden={open?.id === p.id} />
-                    </li>
-                ))}
-            </ul>
-
-            <div className={`gal-controls ${running ? 'is-running' : ''}`}>
-                <div className="gal-dots" role="tablist" aria-label="Choose a project">
-                    {projects.map((p, i) => (
-                        <button key={p.id} role="tab" aria-selected={i === active} aria-label={p.title} onClick={() => goTo(i)}>
-                            <span className="gal-dot">
-                                {i === active && (
-                                    <i key={active} onAnimationEnd={() => goTo((active + 1) % projects.length)} />
-                                )}
-                            </span>
-                        </button>
-                    ))}
+                <div className="pl" role="tablist" aria-label="Projects" onKeyDown={onKey}>
+                    {projects.map((p) => {
+                        const on = p === chosen;
+                        return (
+                            <button
+                                key={p.id}
+                                id={`pl-${p.id}`}
+                                type="button"
+                                role="tab"
+                                aria-selected={on}
+                                aria-controls="pl-stage"
+                                tabIndex={on ? 0 : -1}
+                                className={`pl-stop ${p.now ? 'is-now' : ''}`}
+                                onClick={() => setChosen(p)}
+                            >
+                                <span className="pl-name">{p.short}</span>
+                                <span className="pl-mark" aria-hidden="true"><p.Mark /></span>
+                            </button>
+                        );
+                    })}
                 </div>
-                <button
-                    className="gal-play"
-                    onClick={() => setUserPaused((v) => !v)}
-                    aria-label={userPaused ? 'Play project slideshow' : 'Pause project slideshow'}
-                    title={userPaused ? 'Play' : 'Pause'}
-                >
-                    {userPaused ? (
-                        <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor" aria-hidden="true"><path d="M0 0l10 6-10 6z" /></svg>
-                    ) : (
-                        <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor" aria-hidden="true"><path d="M0 0h3.5v12H0zM6.5 0H10v12H6.5z" /></svg>
-                    )}
-                </button>
+
+                <div id="pl-stage" className="pl-stage" ref={stageRef} role="tabpanel" aria-labelledby={`pl-${chosen.id}`}>
+                    <Card key={chosen.id} project={chosen} onOpen={openProject} hidden={open?.id === chosen.id} />
+                </div>
             </div>
 
             {open && <Sheet project={open} onClose={close} onStep={step} />}

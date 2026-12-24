@@ -1,0 +1,21 @@
+// One small drawn mark for each project, in the site's ink.
+export const BridgeMark = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 11.6a7.6 7.6 0 0 1-11 6.8L4.4 20l1.5-4.4A7.6 7.6 0 1 1 20 11.6Z" /><path d="M9.2 11.6h.01M12.4 11.6h.01M15.6 11.6h.01" strokeWidth="2" /></svg>
+);
+export const TeachableMark = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="5" cy="7" r="2" /><circle cx="5" cy="17" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" /><path d="m6.8 8.2 3.4 2.6M6.8 15.8l3.4-2.6M14 12h3" /></svg>
+);
+export const MirrorMark = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="7" cy="5.5" r="2" /><circle cx="16.5" cy="12" r="2" /><circle cx="8" cy="18.5" r="2" /><path d="M9 5.8c4 .4 6.4 1.6 7.2 4.2M15.6 13.8c-1 2.6-2.8 4-5.6 4.6" /></svg>
+);
+// Guild Lab's own mark: asleep, and awake under the pointer.
+export const GuildMark = () => (
+    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeLinecap="round">
+        <path d="M52 32 A20 20 0 1 1 46.14 17.86" strokeWidth="6" /><path d="M39.5 32 H52" strokeWidth="5.6" />
+        <path className="pm-asleep" d="M21.5 32 H27.5 M36.5 32 H39.5" strokeWidth="5.6" />
+        <g className="pm-awake"><circle cx="24.5" cy="32" r="4.4" fill="currentColor" stroke="none" /><circle cx="39.5" cy="32" r="4.4" fill="currentColor" stroke="none" /><path d="M28.6 40.2 Q32 43.6 35.4 40.2" strokeWidth="2.4" /></g>
+    </svg>
+);
+export const RivetMark = () => (
+    <svg viewBox="0 0 32 40" fill="currentColor"><path d="M4 4h16a8 8 0 0 1 8 8v4H16a4 4 0 0 0-4 4v16H4z" /><path d="M16 20h12v16H16z" opacity=".45" /></svg>
+);

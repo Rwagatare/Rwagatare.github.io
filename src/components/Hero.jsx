@@ -1,15 +1,6 @@
 import { profile } from '../data/profile';
 import { GitHubIcon, LinkedInIcon, ArrowUpRight } from './Icons';
-import Scene from './Scene';
 import './Hero.css';
-
-// What the work reached, each a way to where it is told.
-const reach = [
-    { value: '5,000+', label: 'teachers reached', href: '#project-bridge' },
-    { value: '150+', label: 'teachers in Rwanda, offline', href: '#project-teachable' },
-    { value: '1,580+', label: 'campus users', href: '#experience' },
-    { value: '$650K', label: 'raised at the youth village gala', href: '#beyond' },
-];
 
 const Hero = () => {
     return (
@@ -41,20 +32,26 @@ const Hero = () => {
                         </div>
                     </div>
 
-                    <Scene />
+                    <figure className="hero-portrait">
+                        <span className="hero-imigongo" aria-hidden="true" />
+                        <img
+                            src={profile.photo}
+                            srcSet={profile.photoSrcSet}
+                            sizes={profile.photoSizes}
+                            alt="Portrait of Livingstone Rwagatare"
+                            width="360"
+                            height="360"
+                            fetchPriority="high"
+                        />
+                        <figcaption className="glass">
+                            <span>Kigali</span>
+                            <span aria-hidden="true">→</span>
+                            <span>Santa Barbara</span>
+                            <span aria-hidden="true">→</span>
+                            <span>Boston</span>
+                        </figcaption>
+                    </figure>
                 </div>
-
-                <ul className="reach" aria-label="What the work reached">
-                    {reach.map((r) => (
-                        <li key={r.value}>
-                            <a href={r.href}>
-                                <b>{r.value}</b>
-                                <span>{r.label}</span>
-                                <i aria-hidden="true">›</i>
-                            </a>
-                        </li>
-                    ))}
-                </ul>
             </div>
         </section>
     );
