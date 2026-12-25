@@ -513,7 +513,7 @@ h1, h2, h3, h4, h5, h6 {
 .hero-grid {
   gap: 0;
   align-items: stretch;
-  min-height: min(100svh - var(--nav-h) - 48px, 640px);
+  min-height: min(100svh - var(--nav-h) - 48px, 480px);
 }
 
 .hero-copy,
@@ -581,7 +581,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hero-portrait img {
-  width: clamp(200px, 23vw, 320px);
+  width: clamp(200px, 20vw, 264px);
   border-radius: var(--r-box);
   box-shadow: none;
   outline: 1px solid var(--line-strong);

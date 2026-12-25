@@ -10,7 +10,7 @@ export const profile = {
     // Hero portrait: shown at 160px (mobile) to 290px (desktop).
     photo: '/Photos/profile-600.webp',
     photoSrcSet: '/Photos/profile-320.webp 320w, /Photos/profile-600.webp 600w',
-    photoSizes: '(max-width: 900px) 160px, 320px',
+    photoSizes: '(max-width: 900px) 160px, 264px',
     links: {
         github: 'https://github.com/Rwagatare',
         linkedin: 'https://www.linkedin.com/in/rwagatare-livingstone',
