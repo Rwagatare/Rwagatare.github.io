@@ -1,7 +1,10 @@
 .hero {
   position: relative;
-  /* Short enough that the projects' line shows under it on a laptop. */
-  padding: calc(var(--nav-h) + clamp(16px, 4vh, 40px)) 0 clamp(4px, 8vh - 56px, 40px);
+  /* The first screen is only this; the projects wait for the scroll. */
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + 20px) 0 28px;
 }
 
 .hero-grid {
@@ -69,7 +72,7 @@
 }
 
 .hero-name {
-  font-size: clamp(44px, 5.4vw + 16px, 88px);
+  font-size: clamp(48px, 6vw + 16px, 104px);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -97,13 +100,13 @@
   margin-top: 32px;
 }
 
-.hero-social {
+.social-links {
   display: inline-flex;
   gap: 4px;
   margin-left: 6px;
 }
 
-.hero-social a {
+.social-links a {
   display: inline-grid;
   place-items: center;
   width: 44px;
@@ -113,7 +116,7 @@
   transition: color var(--dur-fast), background-color var(--dur-fast);
 }
 
-.hero-social a:hover {
+.social-links a:hover {
   color: var(--label);
   background: var(--fill-2);
 }

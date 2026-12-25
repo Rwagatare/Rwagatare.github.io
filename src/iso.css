@@ -200,11 +200,11 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: 0.02em;
 }
 
-:is(.hero-cta, .contact-cta, .gal-arrows, .hero-social) {
+:is(.hero-cta, .contact-cta, .gal-arrows, .social-links) {
   gap: 0;
 }
 
-:is(.hero-cta, .contact-cta, .gal-arrows, .hero-social) > * + * {
+:is(.hero-cta, .contact-cta, .gal-arrows, .social-links) > * + * {
   margin-left: -1px;
 }
 
@@ -213,19 +213,28 @@ h1, h2, h3, h4, h5, h6 {
   row-gap: 12px;
 }
 
-.hero-social {
+.social-links {
   margin-left: -1px;
 }
 
 @media (max-width: 520px) {
+  /* The email takes the first row; the résumé and the two icons share the second. */
   .contact-cta > * + * {
-    margin-left: 0;
     margin-top: -1px;
+  }
+
+  .contact-cta .btn-primary {
+    width: 100%;
+  }
+
+  .contact-cta .btn-secondary {
+    flex: 1;
+    margin-left: 0;
   }
 }
 
 /* Icon buttons: square boxes */
-:is(.gal-arrow, .gal-play, .hero-social a, .sheet-btn) {
+:is(.gal-arrow, .gal-play, .social-links a, .sheet-btn) {
   border: 1px solid var(--line-strong);
   border-radius: var(--r-tight);
   background: transparent;
@@ -234,7 +243,7 @@ h1, h2, h3, h4, h5, h6 {
   transition: border-radius 150ms var(--nav-ease), transform var(--dur-fast), opacity var(--dur-fast);
 }
 
-:is(.gal-arrow, .gal-play, .hero-social a, .sheet-btn):hover:not(:disabled) {
+:is(.gal-arrow, .gal-play, .social-links a, .sheet-btn):hover:not(:disabled) {
   border-radius: var(--r-box);
   background: transparent;
   color: var(--label);
@@ -504,6 +513,7 @@ h1, h2, h3, h4, h5, h6 {
 .hero-grid {
   gap: 0;
   align-items: stretch;
+  min-height: min(100svh - var(--nav-h) - 48px, 640px);
 }
 
 .hero-copy,
@@ -513,6 +523,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
   padding: clamp(24px, 3vw, 40px) clamp(24px, 4vw, 52px);
 }
 
@@ -567,7 +581,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hero-portrait img {
-  width: clamp(200px, 22vw, 290px);
+  width: clamp(200px, 23vw, 320px);
   border-radius: var(--r-box);
   box-shadow: none;
   outline: 1px solid var(--line-strong);
@@ -636,12 +650,6 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* A short laptop window still shows the projects' marks under the opening. */
-@media (min-width: 901px) and (max-height: 820px) {
-  .hero-copy { padding-block: 28px; }
-  #work { padding-top: 40px; }
-}
-
 /* ── Footer: Iso-style tile grid ──
    [ pitch + contact buttons ][ Imigongo tile ], and the fine print on one line under them. */
 .contact {
@@ -651,7 +659,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .ft-grid {
   display: grid;
-  grid-template-columns: minmax(0, 693fr) minmax(0, 388fr);
+  grid-template-columns: minmax(0, 663fr) minmax(0, 418fr);
 }
 
 .ft-cell {

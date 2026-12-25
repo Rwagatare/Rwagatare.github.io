@@ -22,7 +22,7 @@ const Hero = () => {
 
                         <div className="hero-cta">
                             <a href={profile.resume} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">Résumé</a>
-                            <span className="hero-social">
+                            <span className="social-links">
                                 <a href={profile.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GitHubIcon /></a>
                                 <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedInIcon /></a>
                             </span>
