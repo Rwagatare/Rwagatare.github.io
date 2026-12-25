@@ -19,9 +19,6 @@ const Hero = () => {
                         <p className="hero-statement">
                             I build AI <span className="mark">people actually use</span>, and interfaces that show their work.
                         </p>
-                        <p className="hero-lede">
-                            Teachers on WhatsApp. Classrooms in Rwanda.
-                        </p>
 
                         <div className="hero-cta">
                             <a href={profile.resume} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">Résumé</a>

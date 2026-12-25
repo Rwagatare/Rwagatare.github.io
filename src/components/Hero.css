@@ -90,20 +90,12 @@
   color: var(--label-2);
 }
 
-.hero-lede {
-  margin-top: 18px;
-  max-width: 54ch;
-  font-size: clamp(17px, 0.3vw + 16px, 19px);
-  line-height: 1.5;
-  color: var(--label-2);
-}
-
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin-top: 26px;
+  margin-top: 32px;
 }
 
 .hero-social {
