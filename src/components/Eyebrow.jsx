@@ -14,8 +14,7 @@ const Eyebrow = ({ children }) => {
                     el.classList.add('is-typed');
                     io.disconnect();
                 }
-            },
-            { rootMargin: '0px 0px -10% 0px' }
+            }
         );
         io.observe(el);
         return () => io.disconnect();

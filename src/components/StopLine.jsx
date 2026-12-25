@@ -3,7 +3,7 @@ import './StopLine.css';
 // Things on one line, and the chosen one opens under it (Work, Experience).
 // With a `timer` ({ running, onDone }) a ring fills around the chosen one, and the next takes its turn.
 // A stop: { id, name, meta?, Mark, now? }. Round is chosen; a glow says it is happening now.
-const StopLine = ({ label, stops, chosen, onChoose, panel, timer }) => {
+const StopLine = ({ label, stops, chosen, onChoose, panel, timer, lineRef }) => {
     const onKey = (e) => {
         const to = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
         if (!to) return;
@@ -15,7 +15,7 @@ const StopLine = ({ label, stops, chosen, onChoose, panel, timer }) => {
     };
 
     return (
-        <div className={`pl ${timer ? 'is-timed' : ''} ${timer?.running ? 'is-running' : ''}`} role="tablist" aria-label={label} onKeyDown={onKey} style={{ '--n': stops.length }}>
+        <div ref={lineRef} className={`pl ${timer ? 'is-timed' : ''} ${timer?.running ? 'is-running' : ''}`} role="tablist" aria-label={label} onKeyDown={onKey} style={{ '--n': stops.length }}>
             {stops.map((s) => {
                 const on = s.id === chosen;
                 return (

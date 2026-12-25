@@ -419,8 +419,9 @@ const Work = () => {
                     <h2><Eyebrow>Selected work</Eyebrow></h2>
                 </header>
 
-                <div ref={turnsRef} {...pauseOn}>
+                <div {...pauseOn}>
                     <StopLine
+                        lineRef={turnsRef}
                         label="Projects"
                         stops={stops}
                         chosen={chosen.id}

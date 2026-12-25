@@ -209,10 +209,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Keep the "now" sentence whole so the line breaks between sentences */
-.hero-lede-now {
-  white-space: nowrap;
-}
-
 .hero-cta {
   row-gap: 12px;
 }
@@ -583,7 +579,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hero-copy {
-  padding: clamp(24px, 4vw, 52px);
+  padding: clamp(24px, 3vw, 40px) clamp(24px, 4vw, 52px);
 }
 
 .hero-now {
@@ -669,6 +665,18 @@ h1, h2, h3, h4, h5, h6 {
   text-transform: uppercase;
 }
 
+/* The journey lights up once, city by city, and then stays. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-portrait figcaption span {
+    animation: hero-city 700ms var(--ease-out) both;
+    animation-delay: calc(500ms + var(--i) * 260ms);
+  }
+}
+
+@keyframes hero-city {
+  from { opacity: 0.12; }
+}
+
 .hero-portrait figcaption::before,
 .hero-portrait figcaption::after {
   display: none;
@@ -692,6 +700,12 @@ h1, h2, h3, h4, h5, h6 {
   .hero-portrait figcaption {
     display: inline-flex;
   }
+}
+
+/* A short laptop window still shows the projects' marks under the opening. */
+@media (min-width: 901px) and (max-height: 820px) {
+  .hero-copy { padding-block: 28px; }
+  #work { padding-top: 40px; }
 }
 
 /* ── Footer: Iso-style tile grid ──
@@ -734,11 +748,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .ft-motif {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
-  gap: 8px;
   min-height: 240px;
 }
 
@@ -756,25 +765,6 @@ h1, h2, h3, h4, h5, h6 {
   opacity: 0.3;
   -webkit-mask-position: 18px 18px;
   mask-position: 18px 18px;
-}
-
-.ft-route {
-  white-space: nowrap;
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 30px;
-  padding: 0 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-tight);
-  background: var(--bg);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--label-2);
 }
 
 .ft-fine {
@@ -795,10 +785,9 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--label);
 }
 
-/* A smaller window keeps the buttons on one row and the route on one line. */
+/* A smaller window keeps the buttons on one row. */
 @media (min-width: 821px) and (max-width: 1160px) {
   .ft-pitch { padding-inline: 28px; }
-  .ft-motif { padding-inline: 20px; }
   .contact-cta .btn { padding-inline: 14px; }
 }
 

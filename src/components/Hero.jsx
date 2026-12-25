@@ -20,7 +20,7 @@ const Hero = () => {
                             I build AI <span className="mark">people actually use</span>, and interfaces that show their work.
                         </p>
                         <p className="hero-lede">
-                            Teachers on WhatsApp. Classrooms in Rwanda. <span className="hero-lede-now">Now, agents at Rivetfields.</span>
+                            Teachers on WhatsApp. Classrooms in Rwanda.
                         </p>
 
                         <div className="hero-cta">
@@ -44,11 +44,9 @@ const Hero = () => {
                             fetchPriority="high"
                         />
                         <figcaption className="glass">
-                            <span>Kigali</span>
-                            <span aria-hidden="true">→</span>
-                            <span>Santa Barbara</span>
-                            <span aria-hidden="true">→</span>
-                            <span>Boston</span>
+                            {['Kigali', '→', 'Santa Barbara', '→', 'Boston'].map((part, i) => (
+                                <span key={i} style={{ '--i': i }} aria-hidden={part === '→' || undefined}>{part}</span>
+                            ))}
                         </figcaption>
                     </figure>
                 </div>

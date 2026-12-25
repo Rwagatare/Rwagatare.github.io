@@ -36,9 +36,8 @@ const Footer = () => {
                         </div>
                     </div>
 
-                    <div className="ft-cell ft-motif">
-                        <span className="ft-imigongo" aria-hidden="true" />
-                        <span className="ft-route">Kigali → Santa Barbara → Boston</span>
+                    <div className="ft-cell ft-motif" aria-hidden="true">
+                        <span className="ft-imigongo" />
                     </div>
                 </div>
 
