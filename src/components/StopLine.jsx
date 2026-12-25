@@ -1,8 +1,9 @@
 import './StopLine.css';
 
 // Things on one line, and the chosen one opens under it (Work, Experience).
+// With a `timer` ({ running, onDone }) a ring fills around the chosen one, and the next takes its turn.
 // A stop: { id, name, meta?, Mark, now? }. Round is chosen; a glow says it is happening now.
-const StopLine = ({ label, stops, chosen, onChoose, panel }) => {
+const StopLine = ({ label, stops, chosen, onChoose, panel, timer }) => {
     const onKey = (e) => {
         const to = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
         if (!to) return;
@@ -14,7 +15,7 @@ const StopLine = ({ label, stops, chosen, onChoose, panel }) => {
     };
 
     return (
-        <div className="pl" role="tablist" aria-label={label} onKeyDown={onKey} style={{ '--n': stops.length }}>
+        <div className={`pl ${timer ? 'is-timed' : ''} ${timer?.running ? 'is-running' : ''}`} role="tablist" aria-label={label} onKeyDown={onKey} style={{ '--n': stops.length }}>
             {stops.map((s) => {
                 const on = s.id === chosen;
                 return (
@@ -33,7 +34,14 @@ const StopLine = ({ label, stops, chosen, onChoose, panel }) => {
                             {s.name}
                             {s.meta && <small>{s.meta}</small>}
                         </span>
-                        <span className="pl-mark" aria-hidden="true"><s.Mark /></span>
+                        <span className="pl-mark" aria-hidden="true">
+                            <s.Mark />
+                            {on && timer && (
+                                <svg className="pl-ring" viewBox="0 0 60 60">
+                                    <circle cx="30" cy="30" r="29.5" pathLength="1" onAnimationEnd={timer.onDone} />
+                                </svg>
+                            )}
+                        </span>
                     </button>
                 );
             })}

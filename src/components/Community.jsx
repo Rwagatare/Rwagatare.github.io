@@ -19,9 +19,9 @@ const Leadership = () => (
     </ul>
 );
 
-const Ganza = () => (
+const Ganza = ({ held }) => (
     <>
-        <GanzaPhotos photos={featured.photos} />
+        <GanzaPhotos photos={featured.photos} held={held} />
         <div className="sl-about cm-about">
             <span className="cm-kicker">{featured.place}</span>
             <h3 className="sl-title">{featured.role}</h3>
@@ -48,7 +48,7 @@ const stops = [
     { id: 'gala', name: 'Agahozo-Shalom gala', meta: highlight.period, Mark: VoiceMark, Card: Gala, now: true },
 ];
 
-const Community = () => {
+const Community = ({ held }) => {
     const [chosen, setChosen] = useState('ganza');
     const { Card } = stops.find((s) => s.id === chosen);
 
@@ -56,7 +56,7 @@ const Community = () => {
         <div>
             <StopLine label="Community" stops={stops} chosen={chosen} onChoose={setChosen} panel="cm-stage" />
             <article id="cm-stage" className={`sl-card cm-card is-${chosen}`} role="tabpanel" aria-labelledby={`stop-${chosen}`}>
-                <Card />
+                <Card held={held} />
             </article>
         </div>
     );

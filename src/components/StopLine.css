@@ -86,12 +86,12 @@
   transition: border-radius 260ms var(--ease-out), border-color var(--dur-fast), box-shadow var(--dur);
 }
 
-.pl-mark svg {
+.pl-mark svg:not(.pl-ring) {
   width: 27px;
   height: 27px;
 }
 
-#stop-guild .pl-mark svg {
+#stop-guild .pl-mark svg:not(.pl-ring) {
   width: 36px;
   height: 36px;
 }
@@ -111,6 +111,30 @@
 .pl-stop:focus-visible .pl-mark {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* The time left on the chosen one, before the next takes its turn. */
+.is-timed .pl-stop[aria-selected="true"] .pl-mark { border-color: var(--line-strong); }
+
+.pl-ring {
+  position: absolute;
+  inset: -1px;
+  transform: rotate(-90deg);
+}
+
+.pl-ring circle {
+  fill: none;
+  stroke: var(--label);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  animation: pl-ring 6s linear both paused;
+}
+
+.is-running .pl-ring circle { animation-play-state: running; }
+
+@keyframes pl-ring {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
 }
 
 /* Down from the chosen one to its card. */
@@ -155,6 +179,16 @@
 .sl-sub { margin-top: 8px; font-size: 16px; font-weight: 400; line-height: 1.5; color: var(--label); }
 .sl-text { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--label-2); }
 
+/* What is newly chosen drifts in, the same way in every section. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.sl-card.is-on, .cm-card, .pl-stage .gal-card) > *,
+  .sl-in { animation: sl-in 520ms var(--ease-out); }
+}
+
+@keyframes sl-in {
+  from { opacity: 0; transform: translateX(16px); }
+}
+
 /* What can be done or was used sits at the foot, wherever the words end. */
 .sl-foot { margin-top: auto; padding-top: 24px; }
 
@@ -162,6 +196,6 @@
   .pl { --mark: 48px; margin-inline: -8px; }
   .pl-name { font-size: 11px; padding-inline: 2px; }
   .pl-name small { font-size: 9.5px; letter-spacing: 0.02em; }
-  .pl-mark svg { width: 22px; height: 22px; }
-  #stop-guild .pl-mark svg { width: 29px; height: 29px; }
+  .pl-mark svg:not(.pl-ring) { width: 22px; height: 22px; }
+  #stop-guild .pl-mark svg:not(.pl-ring) { width: 29px; height: 29px; }
 }

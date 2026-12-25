@@ -37,12 +37,12 @@ const BeyondTheCode = () => {
                 {/* The two lie on each other and the taller sets the size, so switching tabs never moves the layout. */}
                 <div className="beyond-panel">
                     <div className={`beyond-pane ${tab === 'community' ? 'is-active' : ''}`} inert={tab !== 'community'}>
-                        <Community />
+                        <Community held={tab !== 'community'} />
                     </div>
                     {readingLoaded && (
                         <div className={`beyond-pane ${tab === 'reading' ? 'is-active' : ''}`} inert={tab !== 'reading'}>
                             <Suspense fallback={null}>
-                                <Reading />
+                                <Reading held={tab !== 'reading'} />
                             </Suspense>
                         </div>
                     )}

@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal, flushSync } from 'react-dom';
 import useScrollReveal from '../hooks/useScrollReveal';
 import Eyebrow from './Eyebrow';
+import useAutoplay from '../hooks/useAutoplay';
 import useTilt from '../hooks/useTilt';
 import useSiteTheme from '../hooks/useSiteTheme';
 import { GitHubIcon, ArrowDown, ArrowUpRight } from './Icons';
@@ -358,10 +359,14 @@ const Work = () => {
     const stageRef = useRef(null);
     const [open, setOpen] = useState(projectFromHash);
     const [chosen, setChosen] = useState(() => projectFromHash() ?? projects[0]);
+    // The projects take turns until someone picks one.
+    const [picked, setPicked] = useState(() => Boolean(projectFromHash()));
+    const { ref: turnsRef, moves, running, pauseOn } = useAutoplay(Boolean(open));
 
     const cardEl = () => stageRef.current?.querySelector('[data-project]');
 
     const openProject = useCallback((project, el = cardEl()) => {
+        setPicked(true);
         history.replaceState(null, '', `#project-${project.id}`);
         if (el) el.style.viewTransitionName = MORPH;
         transition(() => {
@@ -399,6 +404,7 @@ const Work = () => {
             const project = projectFromHash();
             if (!project) return;
             document.getElementById('work')?.scrollIntoView({ behavior: 'auto' });
+            setPicked(true);
             setChosen(project);
             setOpen(project);
         };
@@ -413,16 +419,19 @@ const Work = () => {
                     <h2><Eyebrow>Selected work</Eyebrow></h2>
                 </header>
 
-                <StopLine
-                    label="Projects"
-                    stops={stops}
-                    chosen={chosen.id}
-                    onChoose={(id) => setChosen(projects.find((p) => p.id === id))}
-                    panel="pl-stage"
-                />
+                <div ref={turnsRef} {...pauseOn}>
+                    <StopLine
+                        label="Projects"
+                        stops={stops}
+                        chosen={chosen.id}
+                        onChoose={(id) => { setPicked(true); setChosen(projects.find((p) => p.id === id)); }}
+                        panel="pl-stage"
+                        timer={moves && !picked ? { running, onDone: () => setChosen((p) => projects[(projects.indexOf(p) + 1) % projects.length]) } : null}
+                    />
 
-                <div id="pl-stage" className="pl-stage" ref={stageRef} role="tabpanel" aria-labelledby={`stop-${chosen.id}`}>
-                    <Card key={chosen.id} project={chosen} onOpen={openProject} hidden={open?.id === chosen.id} />
+                    <div id="pl-stage" className="pl-stage" ref={stageRef} role="tabpanel" aria-labelledby={`stop-${chosen.id}`}>
+                        <Card key={chosen.id} project={chosen} onOpen={openProject} hidden={open?.id === chosen.id} />
+                    </div>
                 </div>
             </div>
 

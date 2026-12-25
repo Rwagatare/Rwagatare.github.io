@@ -9,7 +9,7 @@
 .pl-stage .gal-teaser { margin-top: 10px; font-size: 16px; line-height: 1.5; }
 
 /* The figures, then the way in. */
-.pl-stage .gal-foot { flex-direction: column-reverse; align-items: flex-start; }
+.pl-stage .gal-foot { flex-direction: column-reverse; align-items: flex-start; margin-top: auto; }
 
 @media (min-width: 821px) {
   .pl-stage .gal-card {
@@ -29,8 +29,13 @@
     padding: var(--card-pad);
   }
 
-  .pl-stage .gal-foot { gap: 26px; margin-top: auto; }
+  .pl-stage .gal-foot { gap: 26px; }
   .pl-stage .gal-stats { gap: 30px; }
   .pl-stage .gal-stat b { font-size: 28px; }
   .pl-stage .gal-stat small { font-size: 13px; }
+}
+
+/* Room for the longest project, so the page holds still as they take turns. */
+@media (max-width: 820px) {
+  .pl-stage .gal-copy { min-height: 292px; }
 }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { readings, shelfThemes } from '../data/readings';
+import useAutoplay from '../hooks/useAutoplay';
 import StopLine from './StopLine';
 import { CompassMark, CraftMark, MindsMark, OpenBookMark, ScalesMark, SparkMark } from './ProjectMarks';
 import './ReadingLine.css';
@@ -105,10 +106,14 @@ const SHELF = { 1: 4, 2: 4, 3: 4, 4: 4, 6: 6 };
 /** The book a theme opens on: the one being read, else one with notes. */
 const firstOf = ({ books }) => books.find((b) => b.status === 'reading') ?? books.find((b) => b.reflection) ?? books[0];
 
-const Reading = () => {
+const Reading = ({ held }) => {
     const [theme, setTheme] = useState(themes[0]);
     const [book, setBook] = useState(() => firstOf(themes[0]));
     const [open, setOpen] = useState(false);
+    // The books on the shelf take turns until someone picks one.
+    const [picked, setPicked] = useState(false);
+    const { ref, moves, running, pauseOn } = useAutoplay(held || open);
+    const nextBook = () => setBook((b) => theme.books[(theme.books.indexOf(b) + 1) % theme.books.length]);
     const close = useCallback(() => setOpen(false), []);
     // Every shelf's covers are fetched once Reading opens, so changing shelves shows no blanks.
     useEffect(() => {
@@ -121,10 +126,10 @@ const Reading = () => {
     };
 
     return (
-        <div className="bk">
+        <div className="bk" ref={ref} {...pauseOn}>
             <StopLine label="Reading themes" stops={themes} chosen={theme.id} onChoose={choose} panel="bk-stage" />
 
-            <div id="bk-stage" className="sl-card bk-card" role="tabpanel" aria-labelledby={`stop-${theme.id}`}>
+            <div id="bk-stage" className={`sl-card bk-card ${running ? 'is-running' : ''}`} role="tabpanel" aria-labelledby={`stop-${theme.id}`}>
                 <ul className="bk-row" style={{ '--cols': SHELF[theme.books.length] ?? 5 }} aria-label={theme.name}>
                     {theme.books.map((b) => (
                         <li key={b.title}>
@@ -133,15 +138,16 @@ const Reading = () => {
                                 className="bk-pick"
                                 aria-pressed={b === book}
                                 aria-label={`${b.title} by ${b.author}, ${STATUS[b.status].toLowerCase()}`}
-                                onClick={() => setBook(b)}
+                                onClick={() => { setPicked(true); setBook(b); }}
                             >
                                 <span className="bk-cover"><Cover book={b} /></span>
+                                {b === book && moves && !picked && <i className="bk-time" onAnimationEnd={nextBook} />}
                             </button>
                         </li>
                     ))}
                 </ul>
 
-                <div className="sl-about bk-about" aria-live="polite">
+                <div key={book.title} className="sl-about bk-about sl-in" aria-live={picked ? 'polite' : 'off'}>
                     <span className={`bk-status s-${book.status}`}>{STATUS[book.status]} · {book.year}</span>
                     <h3 className="sl-title">{book.title}</h3>
                     <p className="sl-sub">{book.author}</p>

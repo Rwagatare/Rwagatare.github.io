@@ -29,6 +29,19 @@
   box-shadow: inset 3px 0 0 rgba(0, 0, 0, 0.18), 0 0 0 1px var(--bg), 0 0 0 2px var(--label), 0 0 24px var(--halo);
 }
 
+/* The time left on this book, under its cover. */
+.bk-pick { position: relative; }
+.bk-time {
+  position: absolute;
+  inset: auto 0 -10px;
+  height: 2px;
+  background: var(--label);
+  transform-origin: left;
+  animation: bk-time 6s linear both paused;
+}
+.is-running .bk-time { animation-play-state: running; }
+@keyframes bk-time { from { transform: scaleX(0); } }
+
 .bk-row .bk-typecover { padding: 10px 9px; overflow: hidden; }
 .bk-row .bk-typecover strong { font-size: 11px; }
 .bk-row .bk-typecover em { font-size: 9px; }
@@ -50,5 +63,10 @@
   .bk-row .bk-typecover { padding: 6px 5px; }
   .bk-row .bk-typecover strong { font-size: 7.5px; }
   .bk-row .bk-typecover em { display: none; }
-  .bk-about { min-height: 270px; }
+  /* Room for the longest book, so the page holds still as they take turns. */
+  .bk-about { min-height: 320px; }
+}
+
+@media (max-width: 380px) {
+  .bk-about { min-height: 346px; }
 }

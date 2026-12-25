@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import useAutoplay from '../hooks/useAutoplay';
 
 // Ganza Mwari photos: they change by themselves, and one opens over the whole card.
-
-const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ── Viewer: opens over the Ganza Mwari card at exactly the card's size ── */
 const Viewer = ({ photos, start, container, onClose }) => {
@@ -61,34 +60,20 @@ const Viewer = ({ photos, start, container, onClose }) => {
 // The card an opener sits in; the viewer mounts there.
 const cardOf = (el) => el.closest('.cm-card');
 
-const GanzaPhotos = ({ photos }) => {
-    const rootRef = useRef(null);
+const GanzaPhotos = ({ photos, held }) => {
     const [active, setActive] = useState(0);
     const [open, setOpen] = useState(null);
     const [card, setCard] = useState(null);
-    const [inView, setInView] = useState(false);
     const [seen, setSeen] = useState(false);
-    const [hovering, setHovering] = useState(false);
-    const [focused, setFocused] = useState(false);
-    const [tabHidden, setTabHidden] = useState(false);
-    const [userPaused] = useState(() => reduceMotion());
-    const running = inView && open === null && !hovering && !focused && !tabHidden && !userPaused;
+    const { ref: rootRef, running, pauseOn } = useAutoplay(held || open !== null);
     const close = useCallback(() => setOpen(null), []);
 
     useEffect(() => {
-        const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.5 });
-        io.observe(rootRef.current);
         // Off-frame slides sit sideways, where lazy loading can stall; load them once the card is near.
         const near = new IntersectionObserver(([e]) => e.isIntersecting && setSeen(true), { rootMargin: '400px' });
         near.observe(rootRef.current);
-        const onVis = () => setTabHidden(document.hidden);
-        document.addEventListener('visibilitychange', onVis);
-        return () => {
-            io.disconnect();
-            near.disconnect();
-            document.removeEventListener('visibilitychange', onVis);
-        };
-    }, []);
+        return () => near.disconnect();
+    }, [rootRef]);
 
     const go = (i) => setActive((i + photos.length) % photos.length);
     const expand = (e) => {
@@ -102,10 +87,7 @@ const GanzaPhotos = ({ photos }) => {
             ref={rootRef}
             aria-roledescription="carousel"
             aria-label="Ganza Mwari photos"
-            onPointerEnter={(e) => e.pointerType === 'mouse' && setHovering(true)}
-            onPointerLeave={() => setHovering(false)}
-            onFocus={() => setFocused(true)}
-            onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocused(false)}
+            {...pauseOn}
         >
             <button
                 type="button"
