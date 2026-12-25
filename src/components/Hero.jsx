@@ -17,7 +17,7 @@ const Hero = () => {
 
                         <h1 className="hero-name">{profile.name}</h1>
                         <p className="hero-statement">
-                            I build AI for <span className="mark">people it usually misses</span>.
+                            I build AI <span className="mark">people actually use</span>.
                         </p>
 
                         <div className="hero-cta">
