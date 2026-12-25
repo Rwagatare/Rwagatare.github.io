@@ -26,10 +26,7 @@ const Experience = () => {
         <section id="experience" className="section">
             <div className="container reveal" ref={revealRef}>
                 <header className="section-head">
-                    <Eyebrow>Experience</Eyebrow>
-                    <h2 className="section-title">
-                        Production systems, real users, small teams.
-                    </h2>
+                    <h2><Eyebrow>Experience</Eyebrow></h2>
                 </header>
 
                 <StopLine label="Education and jobs" stops={stops} chosen={chosen} onChoose={setChosen} panel="xp-stage" />
@@ -38,10 +35,9 @@ const Experience = () => {
                 <div id="xp-stage" className="xp-stage">
                     <article role="tabpanel" aria-labelledby={`stop-${school.id}`} className={`sl-card xp-card ${school.id === chosen ? 'is-on' : ''}`}>
                         <div className="sl-about xp-about">
-                            <span className="work-kicker">Education · {education.place}</span>
-                            <h3 className="sl-title">{education.school}</h3>
-                            <p className="sl-sub xp-org">{education.degree}</p>
-                            <p className="sl-text">{education.period}</p>
+                            <span className="work-kicker">{education.place}</span>
+                            <h3 className="sl-title">{education.degree.split(' · ').map((d) => <span key={d}>{d}</span>)}</h3>
+                            <p className="sl-sub">{education.school}</p>
                             <div className="sl-foot xp-foot">
                                 <div className="xp-tags">
                                     {education.coursework.map((c) => <span key={c} className="chip">{c}</span>)}

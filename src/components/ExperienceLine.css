@@ -32,6 +32,9 @@
   gap: 14px;
 }
 
+/* Each degree on its own line. */
+.xp-about .sl-title span { display: block; }
+
 /* The school's right half: each honor on its own row. */
 .xp-card .xp-honors { display: grid; padding: 12px var(--card-pad); }
 .xp-honors li { display: flex; align-items: center; gap: 14px; font-size: 20px; font-weight: 300; }

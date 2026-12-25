@@ -410,10 +410,7 @@ const Work = () => {
         <section id="work" className="section work">
             <div className="container reveal" ref={headRef}>
                 <header className="section-head">
-                    <Eyebrow>Selected work</Eyebrow>
-                    <h2 className="section-title">
-                        Try it.
-                    </h2>
+                    <h2><Eyebrow>Selected work</Eyebrow></h2>
                 </header>
 
                 <StopLine

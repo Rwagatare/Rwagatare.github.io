@@ -23,9 +23,9 @@ const Ganza = () => (
     <>
         <GanzaPhotos photos={featured.photos} />
         <div className="sl-about cm-about">
-            <span className="cm-kicker">{featured.role} · {featured.period}</span>
-            <h3 className="sl-title">{featured.title}</h3>
-            <p className="sl-sub">{featured.place}</p>
+            <span className="cm-kicker">{featured.place}</span>
+            <h3 className="sl-title">{featured.role}</h3>
+            <p className="sl-sub">{featured.title}</p>
             <p className="sl-text">{featured.story}</p>
         </div>
     </>
@@ -35,7 +35,7 @@ const Gala = () => (
     <>
         <div className="cm-figure"><strong>{highlight.value}</strong></div>
         <div className="sl-about cm-about">
-            <span className="cm-kicker">{highlight.role} · {highlight.period}</span>
+            <span className="cm-kicker">{highlight.role}</span>
             <p className="cm-said">{highlight.label}</p>
         </div>
     </>

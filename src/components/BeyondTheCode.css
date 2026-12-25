@@ -1,9 +1,9 @@
-.beyond-head {
-  align-items: center;
-}
-
 .beyond-head .segmented {
   margin-left: auto;
+}
+
+@media (max-width: 480px) {
+  .beyond-head .segmented button { padding-inline: 9px; }
 }
 
 .beyond-panel {

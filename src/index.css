@@ -285,14 +285,7 @@ main {
   box-decoration-break: clone;
 }
 
-.section-title {
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1.35;
-  color: var(--label-2);
-}
-
-:is(.section-title, .contact-title, .hero-statement, .work-title, .gal-title) {
+:is(.contact-title, .hero-statement, .work-title, .gal-title) {
   text-wrap: balance;
 }
 
@@ -305,13 +298,17 @@ main {
   letter-spacing: -0.012em;
 }
 
-/* One quiet line: what the section is, then its sentence. The work under it is the loud part. */
+/* A section says only its name. The work under it is the loud part. */
 .section-head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 20px;
-  margin-bottom: 36px;
+  align-items: center;
+  min-height: 36px;
+  margin-bottom: 28px;
+}
+
+.section-head h2 {
+  display: flex;
+  line-height: 1;
 }
 
 .section-head .eyebrow {
@@ -565,12 +562,12 @@ main {
 
 /* ── Arrival (after an animated nav scroll lands) ── */
 .is-arriving .eyebrow,
-.is-arriving :is(.section-title, .contact-title),
+.is-arriving .contact-title,
 .is-arriving :is(.section-lead, .contact-lead) {
   animation: arrive-lift 900ms var(--ease-out) both;
 }
 
-.is-arriving :is(.section-title, .contact-title) {
+.is-arriving .contact-title {
   animation-delay: 70ms;
 }
 
