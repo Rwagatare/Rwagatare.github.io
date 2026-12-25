@@ -234,7 +234,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Icon buttons: square boxes */
-:is(.gal-arrow, .gal-play, .social-links a, .sheet-btn) {
+:is(.gal-arrow, .gal-play, .social-links a, .sheet-btn, .hero-more) {
   border: 1px solid var(--line-strong);
   border-radius: var(--r-tight);
   background: transparent;
@@ -243,7 +243,7 @@ h1, h2, h3, h4, h5, h6 {
   transition: border-radius 150ms var(--nav-ease), transform var(--dur-fast), opacity var(--dur-fast);
 }
 
-:is(.gal-arrow, .gal-play, .social-links a, .sheet-btn):hover:not(:disabled) {
+:is(.gal-arrow, .gal-play, .social-links a, .sheet-btn, .hero-more):hover:not(:disabled) {
   border-radius: var(--r-box);
   background: transparent;
   color: var(--label);

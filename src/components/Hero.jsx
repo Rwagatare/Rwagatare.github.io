@@ -1,5 +1,5 @@
 import { profile } from '../data/profile';
-import { GitHubIcon, LinkedInIcon, ArrowUpRight } from './Icons';
+import { GitHubIcon, LinkedInIcon, ArrowUpRight, ChevronDown } from './Icons';
 import './Hero.css';
 
 const Hero = () => {
@@ -48,6 +48,7 @@ const Hero = () => {
                     </figure>
                 </div>
             </div>
+            <a className="hero-more" href="#work" aria-label="See my work"><ChevronDown size={18} /></a>
         </section>
     );
 };

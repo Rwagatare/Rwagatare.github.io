@@ -2,6 +2,7 @@
   position: relative;
   /* The first screen is only this; the projects wait for the scroll. */
   display: grid;
+  grid-template-rows: 1fr auto;
   align-items: center;
   min-height: 100svh;
   padding: calc(var(--nav-h) + 20px) 0 28px;
@@ -206,4 +207,32 @@
   .hero-portrait figcaption {
     display: none;
   }
+}
+
+/* The way down to the projects, now that they wait below the first screen. */
+.hero-more {
+  justify-self: center;
+  margin-top: 20px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.hero-more svg {
+  animation: more-below 2.6s var(--ease-std) infinite;
+}
+
+@keyframes more-below {
+  0%, 55%, 100% { transform: translateY(-2px); }
+  75% { transform: translateY(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-more svg { animation: none; }
+}
+
+/* A very short window has no room to spare; the page is cut off there, which says the same. */
+@media (max-height: 680px) {
+  .hero-more { display: none; }
 }
