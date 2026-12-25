@@ -78,7 +78,7 @@
 .hero-statement {
   margin-top: 18px;
   font-family: var(--font-display);
-  font-size: clamp(24px, 1.6vw + 16px, 38px);
+  font-size: clamp(24px, 1.6vw + 16px, 36px);
   font-weight: 600;
   line-height: 1.14;
   letter-spacing: -0.026em;
@@ -86,6 +86,7 @@
 }
 
 .hero-statement .mark {
+  display: inline-block; /* the phrase stays whole when the line breaks */
   color: var(--label-2);
 }
 
