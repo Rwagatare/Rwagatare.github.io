@@ -285,7 +285,7 @@ main {
   box-decoration-break: clone;
 }
 
-:is(.contact-title, .hero-statement, .work-title, .gal-title) {
+:is(.contact-title, .hero-statement, .gal-title) {
   text-wrap: balance;
 }
 

@@ -1,11 +1,12 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { createPortal, flushSync } from 'react-dom';
+import { lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import useScrollReveal from '../hooks/useScrollReveal';
 import Eyebrow from './Eyebrow';
 import useAutoplay from '../hooks/useAutoplay';
 import useTilt from '../hooks/useTilt';
 import useSiteTheme from '../hooks/useSiteTheme';
-import { GitHubIcon, ArrowDown, ArrowUpRight } from './Icons';
+import { ArrowUpRight } from './Icons';
+import ProjectSheet from './ProjectSheet';
 // Demos only render inside an opened project, so load them on demand.
 const WhatsAppDemo = lazy(() => import('./demos/WhatsAppDemo'));
 const BrowserDemo = lazy(() => import('./demos/BrowserDemo'));
@@ -29,7 +30,7 @@ const projects = [
         title: 'Playlab WhatsApp Bridge',
         teaser: 'AI tutors on the one app every teacher already has.',
         cta: 'Message the bot',
-        pitch: 'AI tutors on the one app every teacher already has. The phone below runs the real command set, and the trace shows what the server does with each message.',
+        pitch: 'AI tutors on the one app every teacher already has. The phone here runs the real command set, and the trace shows what the server does with each message.',
         // TODO(Livingstone): is the Bridge the same system as the MIT RAISE pipeline (a capstone MIT took into production), or two separate systems? This decides where "5,000+ teachers reached" and "79+ tests in CI" appear, and whether the "In production" status stays.
         // TODO(Livingstone): problem / role / outcome lines for the Playlab WhatsApp Bridge? (No such fields exist yet; tell me the text and where it goes.)
         impact: [['5,000+', 'teachers reached'], ['79+', 'tests in CI']],
@@ -118,7 +119,7 @@ const projects = [
         title: 'Guild Lab',
         teaser: 'A small team of AI workers on your Mac. Your crew does the work; you make the calls.',
         cta: 'Try the app',
-        pitch: 'A Mac app for running a small team of AI workers, led by a Chief of Staff. Workers do real work and report to one Inbox, and anything risky waits for your approval. Use it below on the app’s real screens: its sidebar and buttons work. Or run the setup, or watch the 86-second film.',
+        pitch: 'A Mac app for running a small team of AI workers, led by a Chief of Staff. Workers do real work and report to one Inbox, and anything risky waits for your approval. Use it here on the app’s real screens: its sidebar and buttons work. Or run the setup, or watch the 86-second film.',
         impact: [['1 Inbox', 'for the whole team'], ['You', 'approve anything risky']],
         stack: ['Swift', 'TypeScript', 'JavaScript', 'OpenClaw', 'Node.js'],
         notes: [
@@ -161,6 +162,9 @@ const stops = projects.map(({ id, short: name, Mark, now }) => ({ id, name, Mark
 const openable = projects.filter((p) => !p.href);
 const MORPH = 'project-morph';
 
+/** The project before (-1) or after (1) this one, round and round. */
+const beside = (project, dir) => openable[(openable.indexOf(project) + dir + openable.length) % openable.length];
+
 const projectFromHash = () => {
     const m = window.location.hash.match(/^#project-([\w-]+)$/);
     return (m && openable.find((p) => p.id === m[1])) || null;
@@ -175,134 +179,6 @@ const transition = (update) => {
         return;
     }
     document.startViewTransition(() => flushSync(update));
-};
-
-const LinkIcon = ({ kind }) => (kind === 'gh' ? <GitHubIcon size={15} /> : kind === 'file' ? <ArrowDown size={13} /> : <ArrowUpRight size={13} />);
-
-/* ── Expanded project ─────────────────────────────── */
-
-const Sheet = ({ project, onClose, onStep }) => {
-    const closeRef = useRef(null);
-    const scrollRef = useRef(null);
-    const { Demo } = project;
-    const index = openable.indexOf(project);
-    const prev = openable[(index - 1 + openable.length) % openable.length];
-    const next = openable[(index + 1) % openable.length];
-
-    useEffect(() => {
-        const opener = document.activeElement;
-        closeRef.current?.focus({ preventScroll: true });
-        const overflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        return () => {
-            document.body.style.overflow = overflow;
-            opener?.focus?.({ preventScroll: true });
-        };
-    }, []);
-
-    useEffect(() => {
-        scrollRef.current?.scrollTo({ top: 0 });
-    }, [project]);
-
-    useEffect(() => {
-        const onKey = (e) => {
-            if (e.key === 'Escape') onClose();
-            // Text fields and a film use the arrow keys themselves.
-            const ownsArrows = e.target instanceof Element && e.target.closest('input, textarea, video, [contenteditable]');
-            if (ownsArrows) return;
-            if (e.key === 'ArrowRight') onStep(1);
-            if (e.key === 'ArrowLeft') onStep(-1);
-        };
-        window.addEventListener('keydown', onKey);
-        return () => window.removeEventListener('keydown', onKey);
-    }, [onClose, onStep]);
-
-    return createPortal(
-        <div className="sheet-scrim" onClick={onClose}>
-            <div
-                className="sheet"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="sheet-title"
-                onClick={(e) => e.stopPropagation()}
-                style={{ viewTransitionName: MORPH }}
-            >
-                <div className="sheet-bar">
-                    <span className="sheet-crumb">
-                        <span className="sheet-dots" aria-hidden="true">
-                            {openable.map((p) => <i key={p.id} className={p === project ? 'on' : ''} />)}
-                        </span>
-                        <span className="sheet-crumb-title">{project.title}</span>
-                    </span>
-                    <span className="sheet-actions">
-                        <button className="sheet-btn" onClick={() => onStep(-1)} aria-label={`Previous: ${prev.title}`}>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
-                        </button>
-                        <button className="sheet-btn" onClick={() => onStep(1)} aria-label={`Next: ${next.title}`}>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
-                        </button>
-                        <button ref={closeRef} className="sheet-btn sheet-close" onClick={onClose} aria-label="Close project">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
-                        </button>
-                    </span>
-                </div>
-
-                <div className="sheet-scroll" ref={scrollRef}>
-                    <div className="sheet-inner" key={project.id}>
-                        <header className="work-head">
-                            <div className="work-intro">
-                                <span className="work-kicker">{project.kicker}</span>
-                                <h3 id="sheet-title" className="work-title">{project.title}</h3>
-                            </div>
-                            <div className="work-links">
-                                {project.links.map((l) => (l.soon ? (
-                                    <span key={l.label} className="btn btn-secondary btn-sm is-soon" aria-disabled="true">{l.label}</span>
-                                ) : (
-                                    <a key={l.href} href={l.href} className="btn btn-secondary btn-sm" {...(l.download ? { download: l.download } : { target: '_blank', rel: 'noopener noreferrer' })}>
-                                        <LinkIcon kind={l.icon} /> {l.label}
-                                    </a>
-                                )))}
-                            </div>
-                        </header>
-
-                        <div className="work-stage surface">
-                            <Suspense fallback={<div className="work-stage-loading" aria-busy="true">Loading demo…</div>}>
-                                <Demo />
-                            </Suspense>
-                        </div>
-
-                        <p className="work-pitch">{project.pitch}</p>
-
-                        <div className="work-foot">
-                            <ul className="work-notes">
-                                {project.notes.map((n) => <li key={n}>{n}</li>)}
-                            </ul>
-                            <div className="work-side">
-                                <dl className="work-impact">
-                                    {project.impact.map(([v, k]) => (
-                                        <div key={k}>
-                                            <dt>{k}</dt>
-                                            <dd>{v}</dd>
-                                        </div>
-                                    ))}
-                                </dl>
-                                <div className="work-stack">
-                                    {project.stack.map((s) => <span key={s} className="chip">{s}</span>)}
-                                </div>
-                            </div>
-                        </div>
-
-                        <button className="sheet-next surface" onClick={() => onStep(1)}>
-                            <span className="work-kicker">Next project</span>
-                            <strong>{next.title}</strong>
-                            <span>{next.teaser}</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>,
-        document.body
-    );
 };
 
 /* ── Gallery card ─────────────────────────────────── */
@@ -390,8 +266,7 @@ const Work = () => {
     }, []);
 
     const step = useCallback((dir) => {
-        const i = openable.indexOf(open);
-        const next = openable[(i + dir + openable.length) % openable.length];
+        const next = beside(open, dir);
         history.replaceState(null, '', `#project-${next.id}`);
         setOpen(next);
         setChosen(next);
@@ -436,7 +311,7 @@ const Work = () => {
                 </div>
             </div>
 
-            {open && <Sheet project={open} onClose={close} onStep={step} />}
+            {open && <ProjectSheet project={open} prev={beside(open, -1)} next={beside(open, 1)} morph={MORPH} onClose={close} onStep={step} />}
         </section>
     );
 };
