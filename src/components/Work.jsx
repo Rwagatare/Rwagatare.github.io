@@ -412,7 +412,7 @@ const Work = () => {
                 <header className="section-head">
                     <Eyebrow>Selected work</Eyebrow>
                     <h2 className="section-title">
-                        <span className="mark">Try it.</span>
+                        Try it.
                     </h2>
                 </header>
 

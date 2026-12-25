@@ -26,12 +26,10 @@ const BeyondTheCode = () => {
         <section id="beyond" className="section">
             <div className="container reveal" ref={revealRef}>
                 <header className="section-head beyond-head">
-                    <div>
-                        <Eyebrow>Beyond the code</Eyebrow>
-                        <h2 className="section-title">
-                            Why I build, <span className="mark">and what I&rsquo;m reading.</span>
-                        </h2>
-                    </div>
+                    <Eyebrow>Beyond the code</Eyebrow>
+                    <h2 className="section-title">
+                        Why I build, and what I&rsquo;m reading.
+                    </h2>
                     <div className="segmented" role="tablist" aria-label="Beyond the code">
                         {TABS.map((t) => (
                             <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => pick(t.id)}>{t.label}</button>

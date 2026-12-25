@@ -70,7 +70,6 @@
 /* The line and the card fit a laptop's window, as in Work. */
 @media (min-width: 821px) {
   #experience { padding-top: 64px; }
-  #experience .section-head { margin-bottom: 40px; }
 }
 
 @media (max-width: 820px) {

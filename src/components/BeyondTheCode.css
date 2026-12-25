@@ -1,9 +1,9 @@
 .beyond-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
+  align-items: center;
+}
+
+.beyond-head .segmented {
+  margin-left: auto;
 }
 
 .beyond-panel {

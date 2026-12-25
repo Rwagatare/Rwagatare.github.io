@@ -286,11 +286,10 @@ main {
 }
 
 .section-title {
-  font-size: clamp(34px, 3.2vw + 18px, 56px);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  max-width: 22ch;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--label-2);
 }
 
 :is(.section-title, .contact-title, .hero-statement, .work-title, .gal-title) {
@@ -306,8 +305,17 @@ main {
   letter-spacing: -0.012em;
 }
 
+/* One quiet line: what the section is, then its sentence. The work under it is the loud part. */
 .section-head {
-  margin-bottom: clamp(36px, 5vw, 60px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 24px;
+  margin-bottom: 40px;
+}
+
+.section-head .eyebrow {
+  margin-bottom: 0;
 }
 
 /* ── Surfaces ── */

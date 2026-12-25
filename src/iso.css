@@ -58,7 +58,7 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
 }
 
-:is(.section-title, .contact-title, .work-title) {
+:is(.contact-title, .work-title) {
   font-weight: 200;
   letter-spacing: -0.03em;
 }
@@ -79,7 +79,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (max-width: 767px) {
-  :is(.hero-name, .section-title, .contact-title, .work-title) {
+  :is(.hero-name, .contact-title, .work-title) {
     font-weight: 300;
   }
 }

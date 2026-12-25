@@ -28,7 +28,7 @@ const Experience = () => {
                 <header className="section-head">
                     <Eyebrow>Experience</Eyebrow>
                     <h2 className="section-title">
-                        Production systems, <span className="mark">real users, small teams.</span>
+                        Production systems, real users, small teams.
                     </h2>
                 </header>
 

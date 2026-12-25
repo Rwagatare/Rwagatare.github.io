@@ -8,7 +8,6 @@
 @media (min-width: 821px) {
   /* The line and most of the card fit a laptop's window. */
   .work { padding-top: 64px; }
-  .work .section-head { margin-bottom: 40px; }
 
   .pl-stage .gal-card {
     display: grid;
