@@ -250,7 +250,7 @@ main {
 }
 
 .section {
-  padding: clamp(80px, 12vw, 140px) 0;
+  padding: 64px 0 56px;
 }
 
 /* ── Section header (apple.com style) ── */
@@ -310,8 +310,8 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px 24px;
-  margin-bottom: 40px;
+  gap: 8px 20px;
+  margin-bottom: 36px;
 }
 
 .section-head .eyebrow {

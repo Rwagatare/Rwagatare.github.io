@@ -63,7 +63,7 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.03em;
 }
 
-:is(.gal-title, .xp-role) {
+.gal-title {
   font-weight: 300;
   letter-spacing: -0.02em;
 }
@@ -703,7 +703,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .ft-grid {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 693fr) minmax(0, 388fr);
 }
 
 .ft-cell {
@@ -719,12 +719,14 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .contact-title {
+  font-size: clamp(36px, 2.6vw + 22px, 60px);
   margin: 0;
   max-width: 16ch;
 }
 
 .contact-lead {
-  margin: 22px 0 0;
+  margin: 34px 0 0;
+  font-size: 17px;
 }
 
 .contact-cta {

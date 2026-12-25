@@ -12,8 +12,8 @@ const Leadership = () => (
         {roles.map((r) => (
             <li key={r.org}>
                 <span className="cm-kicker">{r.period}</span>
-                <h3>{r.role}</h3>
-                <p className="cm-place">{r.org}</p>
+                <h3 className="sl-title">{r.role}</h3>
+                <p className="sl-sub">{r.org}</p>
             </li>
         ))}
     </ul>
@@ -22,11 +22,11 @@ const Leadership = () => (
 const Ganza = () => (
     <>
         <GanzaPhotos photos={featured.photos} />
-        <div className="cm-about">
+        <div className="sl-about cm-about">
             <span className="cm-kicker">{featured.role} · {featured.period}</span>
-            <h3>{featured.title}</h3>
-            <p className="cm-place">{featured.place}</p>
-            <p className="cm-story">{featured.story}</p>
+            <h3 className="sl-title">{featured.title}</h3>
+            <p className="sl-sub">{featured.place}</p>
+            <p className="sl-text">{featured.story}</p>
         </div>
     </>
 );
@@ -34,7 +34,7 @@ const Ganza = () => (
 const Gala = () => (
     <>
         <div className="cm-figure"><strong>{highlight.value}</strong></div>
-        <div className="cm-about">
+        <div className="sl-about cm-about">
             <span className="cm-kicker">{highlight.role} · {highlight.period}</span>
             <p className="cm-said">{highlight.label}</p>
         </div>
@@ -55,7 +55,7 @@ const Community = () => {
     return (
         <div>
             <StopLine label="Community" stops={stops} chosen={chosen} onChoose={setChosen} panel="cm-stage" />
-            <article id="cm-stage" className={`cm-card is-${chosen}`} role="tabpanel" aria-labelledby={`stop-${chosen}`}>
+            <article id="cm-stage" className={`sl-card cm-card is-${chosen}`} role="tabpanel" aria-labelledby={`stop-${chosen}`}>
                 <Card />
             </article>
         </div>

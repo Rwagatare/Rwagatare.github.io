@@ -99,6 +99,9 @@ const themes = shelfThemes.map(({ theme, titles }, i) => {
     };
 });
 
+// Books in a row, so none is left alone on a second one.
+const SHELF = { 1: 4, 2: 4, 3: 4, 4: 4, 6: 6 };
+
 /** The book a theme opens on: the one being read, else one with notes. */
 const firstOf = ({ books }) => books.find((b) => b.status === 'reading') ?? books.find((b) => b.reflection) ?? books[0];
 
@@ -107,6 +110,10 @@ const Reading = () => {
     const [book, setBook] = useState(() => firstOf(themes[0]));
     const [open, setOpen] = useState(false);
     const close = useCallback(() => setOpen(false), []);
+    // Every shelf's covers are fetched once Reading opens, so changing shelves shows no blanks.
+    useEffect(() => {
+        for (const { cover } of themes.flatMap((t) => t.books)) if (cover) new Image().src = cover;
+    }, []);
     const choose = (id) => {
         const next = themes.find((t) => t.id === id);
         setTheme(next);
@@ -117,8 +124,8 @@ const Reading = () => {
         <div className="bk">
             <StopLine label="Reading themes" stops={themes} chosen={theme.id} onChoose={choose} panel="bk-stage" />
 
-            <div id="bk-stage" className="bk-card" role="tabpanel" aria-labelledby={`stop-${theme.id}`}>
-                <ul className="bk-row" style={{ '--cols': theme.books.length > 4 ? 5 : 4 }} aria-label={theme.name}>
+            <div id="bk-stage" className="sl-card bk-card" role="tabpanel" aria-labelledby={`stop-${theme.id}`}>
+                <ul className="bk-row" style={{ '--cols': SHELF[theme.books.length] ?? 5 }} aria-label={theme.name}>
                     {theme.books.map((b) => (
                         <li key={b.title}>
                             <button
@@ -134,12 +141,12 @@ const Reading = () => {
                     ))}
                 </ul>
 
-                <div className="bk-about" aria-live="polite">
+                <div className="sl-about bk-about" aria-live="polite">
                     <span className={`bk-status s-${book.status}`}>{STATUS[book.status]} · {book.year}</span>
-                    <h3>{book.title}</h3>
-                    <p className="bk-author">{book.author}</p>
-                    {book.reflection && <p className="bk-summary">{book.reflection.summary}</p>}
-                    <div className="bk-ways">
+                    <h3 className="sl-title">{book.title}</h3>
+                    <p className="sl-sub">{book.author}</p>
+                    {book.reflection && <p className="sl-text">{book.reflection.summary}</p>}
+                    <div className="sl-foot bk-ways">
                         {book.reflection && <button type="button" className="bk-open" onClick={() => setOpen(true)}>Read my notes</button>}
                         {book.link && <a className="link-more" href={book.link} target="_blank" rel="noopener noreferrer">Google Books</a>}
                     </div>

@@ -5,10 +5,13 @@
   box-shadow: 0 0 40px -8px var(--halo);
 }
 
-@media (min-width: 821px) {
-  /* The line and most of the card fit a laptop's window. */
-  .work { padding-top: 64px; }
+.pl-stage .gal-title { margin-top: 4px; font-size: var(--card-title); line-height: 1.16; }
+.pl-stage .gal-teaser { margin-top: 10px; font-size: 16px; line-height: 1.5; }
 
+/* The figures, then the way in. */
+.pl-stage .gal-foot { flex-direction: column-reverse; align-items: flex-start; }
+
+@media (min-width: 821px) {
   .pl-stage .gal-card {
     display: grid;
     grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
@@ -17,32 +20,16 @@
 
   .pl-stage .gal-visual {
     aspect-ratio: auto;
-    height: 372px;
+    height: calc(var(--card-h) - 2px);
     border-bottom: 0;
     border-right: 1px solid var(--line);
   }
 
   .pl-stage .gal-copy {
-    padding: 34px 34px 30px;
+    padding: var(--card-pad);
   }
 
-  .pl-stage .gal-title {
-    font-size: 32px;
-  }
-
-  .pl-stage .gal-teaser {
-    margin-top: 12px;
-    font-size: 17px;
-  }
-
-  /* The figures and the way in stay at the foot, wherever the words end. */
-  .pl-stage .gal-foot {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 26px;
-    margin-top: auto;
-  }
-
+  .pl-stage .gal-foot { gap: 26px; margin-top: auto; }
   .pl-stage .gal-stats { gap: 30px; }
   .pl-stage .gal-stat b { font-size: 28px; }
   .pl-stage .gal-stat small { font-size: 13px; }

@@ -1,52 +1,22 @@
 /* ── Experience: the chosen job's card, under the line (StopLine.css) ── */
 .xp-stage {
   display: grid;
-  margin-bottom: clamp(28px, 4vw, 44px);
+  margin-bottom: 32px;
 }
 
 /* The jobs lie on each other, so the tallest sets the height; only the chosen one is there to read. */
 .xp-card {
   grid-area: 1 / 1;
-  display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr);
   visibility: hidden;
-  border: 1px solid var(--label);
-  border-radius: var(--r-box);
-  box-shadow: 0 0 40px -8px var(--halo);
 }
 
 .xp-card.is-on {
   visibility: visible;
 }
 
-.xp-about {
-  display: flex;
-  flex-direction: column;
-  padding: 34px;
-  border-right: 1px solid var(--line);
-}
-
-.xp-about .xp-role {
-  margin-top: 10px;
-  font-size: 30px;
-  text-wrap: balance;
-}
-
-.xp-about .xp-org { font-size: 16px; }
-.xp-about .xp-summary {
-  margin-top: 12px;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--label-2);
-}
-
-.xp-about .xp-foot {
-  display: grid;
-  justify-items: start;
-  gap: 16px;
-  margin-top: auto;
-  padding-top: 28px;
-}
+.xp-about { border-right: 1px solid var(--line); }
+.xp-foot { display: grid; justify-items: start; gap: 16px; }
 
 .xp-about .xp-see {
   display: grid;
@@ -58,27 +28,20 @@
 .xp-card .xp-points {
   align-content: start;
   margin: 0;
-  padding: 34px;
+  padding: var(--card-pad);
   gap: 14px;
 }
 
 /* The school's right half: each honor on its own row. */
-.xp-card .xp-honors { display: grid; padding: 12px 34px; }
+.xp-card .xp-honors { display: grid; padding: 12px var(--card-pad); }
 .xp-honors li { display: flex; align-items: center; gap: 14px; font-size: 20px; font-weight: 300; }
 .xp-honors li + li { border-top: 1px solid var(--line); }
-
-/* The line and the card fit a laptop's window, as in Work. */
-@media (min-width: 821px) {
-  #experience { padding-top: 64px; }
-}
 
 @media (max-width: 820px) {
   /* One under the other here: a short job doesn't leave room for a long one. */
   .xp-card:not(.is-on) { display: none; }
   .xp-card { grid-template-columns: minmax(0, 1fr); align-content: start; }
-  .xp-about { padding: 24px 22px; border-right: 0; border-bottom: 1px solid var(--line); }
-  .xp-about .xp-foot { padding-top: 20px; }
-  .xp-card .xp-points { padding: 22px; }
-  .xp-card .xp-honors { padding: 6px 22px; }
+  .xp-about { border-right: 0; border-bottom: 1px solid var(--line); }
+  .xp-card .xp-honors { padding-block: 6px; }
   .xp-honors li { padding: 12px 0; font-size: 17px; }
 }

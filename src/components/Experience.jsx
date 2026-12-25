@@ -36,13 +36,13 @@ const Experience = () => {
 
                 {/* Every card keeps its place, so the page under it never jumps as another is chosen. */}
                 <div id="xp-stage" className="xp-stage">
-                    <article role="tabpanel" aria-labelledby={`stop-${school.id}`} className={`xp-card ${school.id === chosen ? 'is-on' : ''}`}>
-                        <div className="xp-about">
+                    <article role="tabpanel" aria-labelledby={`stop-${school.id}`} className={`sl-card xp-card ${school.id === chosen ? 'is-on' : ''}`}>
+                        <div className="sl-about xp-about">
                             <span className="work-kicker">Education · {education.place}</span>
-                            <h3 className="xp-role">{education.school}</h3>
-                            <p className="xp-org">{education.degree}</p>
-                            <p className="xp-summary">{education.period}</p>
-                            <div className="xp-foot">
+                            <h3 className="sl-title">{education.school}</h3>
+                            <p className="sl-sub xp-org">{education.degree}</p>
+                            <p className="sl-text">{education.period}</p>
+                            <div className="sl-foot xp-foot">
                                 <div className="xp-tags">
                                     {education.coursework.map((c) => <span key={c} className="chip">{c}</span>)}
                                 </div>
@@ -53,19 +53,19 @@ const Experience = () => {
                         </ul>
                     </article>
                     {jobs.map((job) => (
-                        <article key={job.id} role="tabpanel" aria-labelledby={`stop-${job.id}`} className={`xp-card ${job.id === chosen ? 'is-on' : ''}`}>
-                            <div className="xp-about">
+                        <article key={job.id} role="tabpanel" aria-labelledby={`stop-${job.id}`} className={`sl-card xp-card ${job.id === chosen ? 'is-on' : ''}`}>
+                            <div className="sl-about xp-about">
                                 <span className="work-kicker">{job.place}</span>
-                                <h3 className="xp-role">{job.role}</h3>
-                                <p className="xp-org">
+                                <h3 className="sl-title">{job.role}</h3>
+                                <p className="sl-sub xp-org">
                                     {job.href ? (
                                         <a href={job.href} target="_blank" rel="noopener noreferrer">
                                             {job.org} <ArrowUpRight size={11} />
                                         </a>
                                     ) : job.org}
                                 </p>
-                                <p className="xp-summary">{job.summary}</p>
-                                <div className="xp-foot">
+                                <p className="sl-text">{job.summary}</p>
+                                <div className="sl-foot xp-foot">
                                     <div className="xp-tags">
                                         {job.tags.map((t) => <span key={t} className="chip">{t}</span>)}
                                     </div>
