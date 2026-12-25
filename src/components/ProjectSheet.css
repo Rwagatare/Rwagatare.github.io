@@ -95,7 +95,7 @@
 .sheet-notes { padding: 14px var(--card-pad) var(--card-pad); }
 .sheet-notes:not([hidden]) { display: flex; flex-direction: column; gap: 20px; }
 
-/* A few notes are read as rows that fill the space; many go in two columns. */
+/* The notes are rows that fill the space. */
 .sheet-notes ul { display: grid; flex: 1; }
 
 .sheet-notes li {
@@ -119,20 +119,6 @@
   height: 5px;
   background: var(--label-2);
 }
-
-.sheet-notes .is-many { display: block; flex: none; columns: 2; column-gap: 34px; padding-top: 14px; }
-
-.sheet-notes .is-many li {
-  display: block;
-  margin-bottom: 11px;
-  padding: 0 0 0 18px;
-  border: 0;
-  break-inside: avoid;
-  font-size: 14.5px;
-  color: var(--label-2);
-}
-
-.sheet-notes .is-many li::before { top: 0.55em; }
 
 .sheet-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
 
@@ -175,6 +161,5 @@
 }
 
 @media (max-width: 640px) {
-  .sheet-notes .is-many { columns: 1; }
   .sheet-bar .segmented button { padding-inline: 12px; }
 }

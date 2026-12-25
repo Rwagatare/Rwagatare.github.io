@@ -83,7 +83,7 @@ const ProjectSheet = ({ project, prev, next, morph, onClose, onStep }) => {
                         </Suspense>
                     </div>
                     <div className="sheet-notes" hidden={!notes}>
-                        <ul className={project.notes.length > 5 ? 'is-many' : ''}>
+                        <ul>
                             {project.notes.map((n) => <li key={n}>{n}</li>)}
                         </ul>
                         <div className="sheet-stack">

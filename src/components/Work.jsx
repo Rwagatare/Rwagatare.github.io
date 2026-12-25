@@ -124,16 +124,9 @@ const projects = [
         stack: ['Swift', 'TypeScript', 'JavaScript', 'OpenClaw', 'Node.js'],
         notes: [
             'Founder / Product Lead: one person safely running a team of AI workers.',
-            'Not released to the public yet: the 7 stable releases so far are private, by invitation only.',
             '271 merged PRs in about five weeks, building with Claude Code and Codex.',
-            'Documented more than 45 dated design decisions in a handover wiki and built an eval workflow of 17 synthetic expense claims.',
             'The Chief of Staff proposes work as cards, such as a new worker or a task. Nothing it proposes runs until you approve it.',
-            'An approval says why the worker is asking and what the risk is. Your answer goes straight back to it.',
             'Each worker gets only the tools you switch on, and each action is either allowed or asks you first. Google Drive given to Bookkeeper can be used by Bookkeeper alone.',
-            'A worker with Gmail can read your mail and draft replies. Sending always asks you first.',
-            'Analytics shows where the work went: tasks done and failed, what waits on you and the estimated AI cost, by worker and by department.',
-            'Workers browse the web in Guild Lab’s own browser. Watch live, or take over, click and type yourself, then hand it back.',
-            'Chief’s eyes sit either side of the MacBook notch and follow your pointer. Hover to see what needs you, or turn on “Hey Chief” to call by voice.',
             'It runs its own pinned engine (OpenClaw) on your Mac, in its own folder. The thinking comes from the AI you pick.',
         ],
         links: [
