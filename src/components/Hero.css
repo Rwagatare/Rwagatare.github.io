@@ -83,7 +83,6 @@
   line-height: 1.14;
   letter-spacing: -0.026em;
   color: var(--label);
-  max-width: 25ch;
 }
 
 .hero-statement .mark {
