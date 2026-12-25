@@ -1,0 +1,165 @@
+/* ── A project, opened: its card grown. One size for every project, all in view on a laptop. ── */
+.sheet-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.6);
+  animation: scrim-in var(--dur) var(--ease-std);
+}
+
+@keyframes scrim-in {
+  from { opacity: 0; }
+}
+
+.sheet {
+  --sheet-h: min(664px, 100dvh - 48px);
+  --bar-h: 60px;
+  --demo-pad: 24px;
+  /* What a demo can use, less the bar and the space around it. */
+  --demo-h: calc(var(--sheet-h) - var(--bar-h) - 2 * var(--demo-pad) - 2px);
+  display: flex;
+  flex-direction: column;
+  width: min(1120px, 100%);
+  height: var(--sheet-h);
+  border: 1px solid var(--label);
+  border-radius: var(--r-box);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* The card grows into the window where the browser can do it; elsewhere the window rises. */
+@supports not (view-transition-name: none) {
+  .sheet { animation: sheet-rise 520ms var(--spring); }
+}
+
+@keyframes sheet-rise {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+}
+
+::view-transition-group(project-morph) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+::view-transition-old(project-morph),
+::view-transition-new(project-morph) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+
+.sheet-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar-h);
+  padding: 0 var(--demo-pad);
+  border-bottom: 1px solid var(--line);
+}
+
+.sheet-actions { display: inline-flex; }
+.sheet-actions > * + * { margin-left: -1px; }
+
+.sheet-btn {
+  display: grid;
+  place-items: center;
+  width: var(--nav-box);
+  height: var(--nav-box);
+}
+
+.sheet-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sheet-demo,
+.sheet-notes { padding: var(--demo-pad); }
+.sheet-demo:not([hidden]) { display: grid; align-content: center; }
+
+.sheet-loading {
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: var(--label-3);
+}
+
+.sheet-notes { padding: 14px var(--card-pad) var(--card-pad); }
+.sheet-notes:not([hidden]) { display: flex; flex-direction: column; gap: 20px; }
+
+/* The notes are rows that fill the space. */
+.sheet-notes ul { display: grid; flex: 1; }
+
+.sheet-notes li {
+  position: relative;
+  display: grid;
+  align-items: center;
+  padding: 14px 0 14px 26px;
+  font-size: 19px;
+  font-weight: 300;
+  line-height: 1.45;
+}
+
+.sheet-notes li + li { border-top: 1px solid var(--line); }
+
+.sheet-notes li::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 3px);
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  background: var(--label-2);
+}
+
+.sheet-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+
+.sheet-about {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: var(--card-pad);
+  border-left: 1px solid var(--line);
+}
+
+.sheet-about footer { display: grid; justify-items: start; gap: 24px; }
+.sheet-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Each demo takes the height there is, so nothing is cut or needs scrolling. */
+@media (min-width: 901px) {
+  .sheet-demo > .bframe:not(.gdemo) { width: min(100%, (var(--demo-h) - 108px) * 1.6); margin-inline: auto; }
+  .sheet-demo > .gdemo { width: min(100%, (var(--demo-h) - 104px) * 1240 / 800); }
+  .sheet-demo .pframe { width: min(246px, (var(--demo-h) - 24px) * 390 / 844); }
+  .sheet-demo .wa { grid-template-columns: 290px minmax(0, 1fr); }
+  .sheet-demo .wa-phone { height: max(380px, var(--demo-h) - 24px); }
+  /* The server's lines scroll in their own box, so a long chat never stretches the window. */
+  .sheet-demo .wa-side { display: flex; flex-direction: column; height: max(402px, var(--demo-h)); }
+  .sheet-demo .wa-trace { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+  .sheet-demo .wa-trace ol { flex: 1; height: auto; min-height: 0; max-height: none; overflow-y: auto; }
+}
+
+/* Small screens: one column over the whole screen, the words first, then the demo, then the ways out. */
+@media (max-width: 900px) {
+  .sheet-scrim { padding: 0; }
+  .sheet { --sheet-h: 100dvh; --demo-pad: 16px; border: 0; border-radius: 0; }
+  .sheet-body { display: flex; flex-direction: column; }
+  .sheet-about { display: contents; }
+  .sheet-about header { order: 1; padding: 24px 16px 4px; }
+  .sheet-demo, .sheet-notes { order: 2; }
+  .sheet-notes { padding: 8px 16px 20px; }
+  .sheet-notes li { font-size: 17px; }
+  .sheet-about footer { order: 3; padding: 8px 16px 32px; }
+}
+
+@media (max-width: 640px) {
+  .sheet-bar .segmented button { padding-inline: 12px; }
+}

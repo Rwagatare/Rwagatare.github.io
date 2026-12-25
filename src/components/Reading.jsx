@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { readings, shelfThemes } from '../data/readings';
+import useAutoplay from '../hooks/useAutoplay';
+import StopLine from './StopLine';
+import { CompassMark, CraftMark, MindsMark, OpenBookMark, ScalesMark, SparkMark } from './ProjectMarks';
+import './ReadingLine.css';
 
 // The Reading tab, split out so the book notes (~40 KB) only load
 // when someone opens the tab. Styles stay in BeyondTheCode.css.
@@ -75,183 +79,87 @@ const Reader = ({ book, onClose }) => {
     );
 };
 
-const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const Book = ({ book, onOpen }) => {
-    const canOpen = Boolean(book.reflection);
-    return (
-        <li className="bk-slide">
-            <button
-                type="button"
-                className="bk-book"
-                onClick={() => canOpen && onOpen(book)}
-                disabled={!canOpen}
-                aria-label={`${book.title} by ${book.author}${canOpen ? ', read my notes' : ''}`}
-            >
-                <span className="bk-cover"><Cover book={book} /></span>
-                <span className="bk-meta">
-                    <span className={`bk-status s-${book.status}`}>{STATUS[book.status]} · {book.year}</span>
-                    <strong>{book.title}</strong>
-                    <span>{book.author}</span>
-                    {canOpen && <span className="bk-open">Read my notes</span>}
-                </span>
-            </button>
-        </li>
-    );
+// Each theme is a stop on the line and its books are the shelf under it. The line glows where I'm reading now.
+const MARKS = {
+    'AI ethics and power': ScalesMark,
+    'Minds and machines': MindsMark,
+    Design: CompassMark,
+    'Education, culture and faith': OpenBookMark,
+    Meaning: SparkMark,
+    'Building and craft': CraftMark,
 };
-
-const pad = (n) => String(n).padStart(2, '0');
-
-// Finished books first, newest year first; within a year they follow the
-// theme order in shelfThemes so related ones sit together. Books I'm
-// reading come after them, then the ones up next, at the back.
-const rank = new Map(shelfThemes.flatMap((t) => t.titles).map((title, i) => [title, i]));
-const stage = { completed: 0, reading: 1, queued: 2 };
-const shelf = [...readings].sort(
-    (a, b) =>
-        stage[a.status] - stage[b.status] ||
-        b.year - a.year ||
-        (rank.get(a.title) ?? Infinity) - (rank.get(b.title) ?? Infinity),
-);
-
-// Books move three at a time, on the same timer as the Work gallery.
-const STEP = 3;
-
-// The Reading tab, moving like the Work gallery but with small cards:
-// the books join into merged hairline cells, snap to the centre, fade
-// with distance, and advance three at a time on the gallery's timer. It pauses on hover, focus,
-// touch, an open note, off-screen, a hidden tab or pane, reduced motion,
-// or the pause button.
-const Reading = ({ active = true }) => {
-    const [open, setOpen] = useState(null);
-    const close = () => setOpen(null);
-
-    const trackRef = useRef(null);
-    const holdTimer = useRef(0);
-    const [current, setCurrent] = useState(0);
-    const [userPaused, setUserPaused] = useState(() => reduceMotion());
-    const [hovering, setHovering] = useState(false);
-    const [focused, setFocused] = useState(false);
-    const [held, setHeld] = useState(false);
-    const [inView, setInView] = useState(false);
-    const [tabHidden, setTabHidden] = useState(false);
-    const running = active && inView && !open && !hovering && !focused && !held && !tabHidden && !userPaused;
-
-    useEffect(() => {
-        const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.5 });
-        io.observe(trackRef.current);
-        const onVis = () => setTabHidden(document.hidden);
-        document.addEventListener('visibilitychange', onVis);
-        const timer = holdTimer.current;
-        return () => {
-            io.disconnect();
-            document.removeEventListener('visibilitychange', onVis);
-            clearTimeout(timer);
-        };
-    }, []);
-
-    // Fade each card by its distance from the centre; track which one is there.
-    useEffect(() => {
-        const track = trackRef.current;
-        let raf = 0;
-        const update = () => {
-            raf = 0;
-            const mid = track.scrollLeft + track.clientWidth / 2;
-            let best = 0;
-            let bestDist = Infinity;
-            [...track.children].forEach((slide, n) => {
-                const center = slide.offsetLeft + slide.offsetWidth / 2;
-                const dist = Math.abs(center - mid);
-                const f = Math.max(0, 1 - dist / (slide.offsetWidth * 3.5));
-                slide.style.setProperty('--focus', f.toFixed(3));
-                if (dist < bestDist) {
-                    bestDist = dist;
-                    best = n;
-                }
-            });
-            setCurrent(best);
-        };
-        const onScroll = () => {
-            if (!raf) raf = requestAnimationFrame(update);
-        };
-        update();
-        track.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onScroll);
-        return () => {
-            cancelAnimationFrame(raf);
-            track.removeEventListener('scroll', onScroll);
-            window.removeEventListener('resize', onScroll);
-        };
-    }, []);
-
-    const goTo = useCallback((n) => {
-        const track = trackRef.current;
-        const count = track.children.length;
-        const slide = track.children[((n % count) + count) % count];
-        track.scrollTo({
-            left: slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2,
-            behavior: reduceMotion() ? 'auto' : 'smooth',
-        });
-    }, []);
-
-    // Step three books; past either end, wrap to the other.
-    const step = (dir) => {
-        const last = shelf.length - 1;
-        const next = current + dir * STEP;
-        goTo(next > last ? (current === last ? 0 : last) : next < 0 ? (current === 0 ? last : 0) : next);
+const themes = shelfThemes.map(({ theme, titles }, i) => {
+    const books = titles.map((title) => readings.find((b) => b.title === title)).filter(Boolean);
+    return {
+        id: `theme-${i}`,
+        name: theme,
+        meta: `${books.length} books`,
+        Mark: MARKS[theme] ?? OpenBookMark,
+        now: books.some((b) => b.status === 'reading'),
+        books,
     };
+});
 
-    const holdAfterTouch = () => {
-        setHeld(true);
-        clearTimeout(holdTimer.current);
-        holdTimer.current = setTimeout(() => setHeld(false), 7000);
+// Books in a row, so none is left alone on a second one.
+const SHELF = { 1: 4, 2: 4, 3: 4, 4: 4, 6: 6 };
+
+/** The book a theme opens on: the one being read, else one with notes. */
+const firstOf = ({ books }) => books.find((b) => b.status === 'reading') ?? books.find((b) => b.reflection) ?? books[0];
+
+const Reading = ({ held }) => {
+    const [theme, setTheme] = useState(themes[0]);
+    const [book, setBook] = useState(() => firstOf(themes[0]));
+    const [open, setOpen] = useState(false);
+    // The books on the shelf take turns until someone picks one.
+    const [picked, setPicked] = useState(false);
+    const { ref, moves, running, pauseOn } = useAutoplay(held || open);
+    const nextBook = () => setBook((b) => theme.books[(theme.books.indexOf(b) + 1) % theme.books.length]);
+    const close = useCallback(() => setOpen(false), []);
+    // Every shelf's covers are fetched once Reading opens, so changing shelves shows no blanks.
+    useEffect(() => {
+        for (const { cover } of themes.flatMap((t) => t.books)) if (cover) new Image().src = cover;
+    }, []);
+    const choose = (id) => {
+        const next = themes.find((t) => t.id === id);
+        setTheme(next);
+        setBook(firstOf(next));
     };
 
     return (
-        <div className="bk">
-            <ul
-                className="bk-gal"
-                ref={trackRef}
-                aria-label="Reading list"
-                onPointerEnter={(e) => e.pointerType === 'mouse' && setHovering(true)}
-                onPointerLeave={() => setHovering(false)}
-                onTouchStart={holdAfterTouch}
-                onFocus={() => setFocused(true)}
-                onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocused(false)}
-            >
-                {shelf.map((b) => <Book key={b.title} book={b} onOpen={setOpen} />)}
-            </ul>
+        <div className="bk" ref={ref} {...pauseOn}>
+            <StopLine label="Reading themes" stops={themes} chosen={theme.id} onChoose={choose} panel="bk-stage" />
 
-            <div className={`gal-controls bk-gal-controls ${running ? 'is-running' : ''}`}>
-                <button className="gal-arrow" onClick={() => step(-1)} aria-label="Previous books">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
-                </button>
-                <div className="gal-dots" aria-hidden="true">
-                    <span className="bk-progress">
-                        <span className="gal-dot">
-                            <i key={current} onAnimationEnd={() => step(1)} />
-                        </span>
-                    </span>
-                    <span className="bk-counter">{pad(current + 1)} / {pad(shelf.length)}</span>
+            <div id="bk-stage" className={`sl-card bk-card ${running ? 'is-running' : ''}`} role="tabpanel" aria-labelledby={`stop-${theme.id}`}>
+                <ul className="bk-row" style={{ '--cols': SHELF[theme.books.length] ?? 5 }} aria-label={theme.name}>
+                    {theme.books.map((b) => (
+                        <li key={b.title}>
+                            <button
+                                type="button"
+                                className="bk-pick"
+                                aria-pressed={b === book}
+                                aria-label={`${b.title} by ${b.author}, ${STATUS[b.status].toLowerCase()}`}
+                                onClick={() => { setPicked(true); setBook(b); }}
+                            >
+                                <span className="bk-cover"><Cover book={b} /></span>
+                                {b === book && moves && !picked && <i className="bk-time" onAnimationEnd={nextBook} />}
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+
+                <div key={book.title} className="sl-about bk-about sl-in" aria-live={picked ? 'polite' : 'off'}>
+                    <span className={`bk-status s-${book.status}`}>{STATUS[book.status]} · {book.year}</span>
+                    <h3 className="sl-title">{book.title}</h3>
+                    <p className="sl-sub">{book.author}</p>
+                    {book.reflection && <p className="sl-text">{book.reflection.summary}</p>}
+                    <div className="sl-foot bk-ways">
+                        {book.reflection && <button type="button" className="bk-open" onClick={() => setOpen(true)}>Read my notes</button>}
+                        {book.link && <a className="link-more" href={book.link} target="_blank" rel="noopener noreferrer">Google Books</a>}
+                    </div>
                 </div>
-                <button className="gal-arrow" onClick={() => step(1)} aria-label="Next books">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
-                </button>
-                <button
-                    className="gal-play"
-                    onClick={() => setUserPaused((v) => !v)}
-                    aria-label={userPaused ? 'Play reading list' : 'Pause reading list'}
-                    title={userPaused ? 'Play' : 'Pause'}
-                >
-                    {userPaused ? (
-                        <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor" aria-hidden="true"><path d="M0 0l10 6-10 6z" /></svg>
-                    ) : (
-                        <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor" aria-hidden="true"><path d="M0 0h3.5v12H0zM6.5 0H10v12H6.5z" /></svg>
-                    )}
-                </button>
             </div>
 
-            {open && <Reader book={open} onClose={close} />}
+            {open && <Reader book={book} onClose={close} />}
         </div>
     );
 };

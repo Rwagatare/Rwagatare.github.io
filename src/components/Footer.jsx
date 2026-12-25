@@ -1,15 +1,8 @@
 import { profile } from '../data/profile';
 import useScrollReveal from '../hooks/useScrollReveal';
 import Eyebrow from './Eyebrow';
-import { GitHubIcon, LinkedInIcon, MailIcon, ArrowUpRight } from './Icons';
+import { GitHubIcon, LinkedInIcon, MailIcon } from './Icons';
 import './Footer.css';
-
-const siteLinks = [
-    { href: '#work', label: 'Work' },
-    { href: '#experience', label: 'Experience' },
-    { href: '#beyond', label: 'Beyond' },
-    { href: '#top', label: 'Back to top' },
-];
 
 const Footer = () => {
     const revealRef = useScrollReveal();
@@ -31,33 +24,22 @@ const Footer = () => {
                             <a href={`mailto:${profile.email}`} className="btn btn-primary">
                                 <MailIcon size={18} /> {profile.email}
                             </a>
-                            <a href={profile.links.linkedin} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                                <LinkedInIcon size={16} /> LinkedIn
-                            </a>
-                            <a href={profile.links.github} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                                <GitHubIcon size={16} /> GitHub
-                            </a>
+                            <a href={profile.resume} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">Résumé</a>
+                            <span className="social-links">
+                                <a href={profile.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GitHubIcon /></a>
+                                <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedInIcon /></a>
+                            </span>
                         </div>
                     </div>
 
-                    <div className="ft-cell ft-motif">
-                        <span className="ft-imigongo" aria-hidden="true" />
-                        <span className="ft-route">Kigali → Santa Barbara → Boston</span>
+                    <div className="ft-cell ft-motif" aria-hidden="true">
+                        <span className="ft-imigongo" />
                     </div>
+                </div>
 
-                    <nav className="ft-cell ft-links" aria-label="Footer">
-                        {siteLinks.map((l) => (
-                            <a key={l.href} href={l.href}>{l.label}</a>
-                        ))}
-                        <a href={profile.resume} target="_blank" rel="noopener noreferrer">
-                            Résumé <ArrowUpRight size={11} />
-                        </a>
-                    </nav>
-
-                    <div className="ft-cell ft-fine">
-                        <span>© {new Date().getFullYear()} {profile.name}</span>
-                        <span>Designed and built in React. <a href="https://github.com/Rwagatare/Rwagatare.github.io" target="_blank" rel="noopener noreferrer">View source</a></span>
-                    </div>
+                <div className="ft-fine">
+                    <span>© {new Date().getFullYear()} {profile.name}</span>
+                    <span>Designed and built in React. <a href="https://github.com/Rwagatare/Rwagatare.github.io" target="_blank" rel="noopener noreferrer">View source</a></span>
                 </div>
             </div>
         </footer>

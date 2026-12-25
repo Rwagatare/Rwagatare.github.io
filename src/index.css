@@ -250,7 +250,7 @@ main {
 }
 
 .section {
-  padding: clamp(80px, 12vw, 140px) 0;
+  padding: 64px 0 56px;
 }
 
 /* ── Section header (apple.com style) ── */
@@ -285,15 +285,7 @@ main {
   box-decoration-break: clone;
 }
 
-.section-title {
-  font-size: clamp(34px, 3.2vw + 18px, 56px);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  max-width: 22ch;
-}
-
-:is(.section-title, .contact-title, .hero-statement, .work-title, .gal-title) {
+:is(.contact-title, .hero-statement, .gal-title) {
   text-wrap: balance;
 }
 
@@ -306,8 +298,21 @@ main {
   letter-spacing: -0.012em;
 }
 
+/* A section says only its name. The work under it is the loud part. */
 .section-head {
-  margin-bottom: clamp(36px, 5vw, 60px);
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  margin-bottom: 28px;
+}
+
+.section-head h2 {
+  display: flex;
+  line-height: 1;
+}
+
+.section-head .eyebrow {
+  margin-bottom: 0;
 }
 
 /* ── Surfaces ── */
@@ -557,12 +562,12 @@ main {
 
 /* ── Arrival (after an animated nav scroll lands) ── */
 .is-arriving .eyebrow,
-.is-arriving :is(.section-title, .contact-title),
+.is-arriving .contact-title,
 .is-arriving :is(.section-lead, .contact-lead) {
   animation: arrive-lift 900ms var(--ease-out) both;
 }
 
-.is-arriving :is(.section-title, .contact-title) {
+.is-arriving .contact-title {
   animation-delay: 70ms;
 }
 

@@ -1,0 +1,41 @@
+/* ── Selected work: the chosen project's card, under the line (StopLine.css) ── */
+.pl-stage .gal-card.surface {
+  border: 1px solid var(--label);
+  border-radius: var(--r-box);
+  box-shadow: 0 0 40px -8px var(--halo);
+}
+
+.pl-stage .gal-title { margin-top: 4px; font-size: var(--card-title); line-height: 1.16; }
+.pl-stage .gal-teaser { margin-top: 10px; font-size: 16px; line-height: 1.5; }
+
+/* The figures, then the way in. */
+.pl-stage .gal-foot { flex-direction: column-reverse; align-items: flex-start; margin-top: auto; }
+
+@media (min-width: 821px) {
+  .pl-stage .gal-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+    height: auto;
+  }
+
+  .pl-stage .gal-visual {
+    aspect-ratio: auto;
+    height: calc(var(--card-h) - 2px);
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .pl-stage .gal-copy {
+    padding: var(--card-pad);
+  }
+
+  .pl-stage .gal-foot { gap: 26px; }
+  .pl-stage .gal-stats { gap: 30px; }
+  .pl-stage .gal-stat b { font-size: 28px; }
+  .pl-stage .gal-stat small { font-size: 13px; }
+}
+
+/* Room for the longest project, so the page holds still as they take turns. */
+@media (max-width: 820px) {
+  .pl-stage .gal-copy { min-height: 292px; }
+}

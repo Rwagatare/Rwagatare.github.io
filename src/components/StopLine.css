@@ -1,0 +1,201 @@
+/* ── Things on one line, and the chosen one on a card under it ──
+   The idea is Guild Lab's Today: who is there on a line, and one card for the one you look at.
+   Round is chosen; a glow says it is being built now. Nothing moves until it is touched. */
+:root {
+  --card-h: 420px;
+  --card-pad: 34px;
+  --card-title: 30px;
+}
+
+@media (max-width: 820px) {
+  :root { --card-h: 0; --card-pad: 22px; --card-title: 26px; }
+}
+
+:root,
+[data-theme="dark"] {
+  --halo: rgba(235, 238, 245, 0.24);
+}
+
+[data-theme="light"] {
+  --halo: rgba(40, 44, 54, 0.2);
+}
+
+.pl {
+  --mark: 60px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+}
+
+/* The line runs from the first mark to the last. */
+.pl::before {
+  content: "";
+  position: absolute;
+  left: calc(50% / var(--n));
+  right: calc(50% / var(--n));
+  bottom: calc(28px + var(--mark) / 2);
+  border-top: 1px solid var(--line-strong);
+}
+
+.pl-stop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 12px;
+  padding-bottom: 28px;
+}
+
+.pl-stop:focus-visible {
+  outline: none;
+}
+
+.pl-name {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--label-2);
+  transition: color var(--dur-fast);
+}
+
+.pl-name small {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--label-3);
+}
+
+.pl-stop:is(:hover, :focus-visible, [aria-selected="true"]) .pl-name {
+  color: var(--label);
+}
+
+.pl-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--mark);
+  height: var(--mark);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--label);
+  transition: border-radius 260ms var(--ease-out), border-color var(--dur-fast), box-shadow var(--dur);
+}
+
+.pl-mark svg:not(.pl-ring) {
+  width: 27px;
+  height: 27px;
+}
+
+#stop-guild .pl-mark svg:not(.pl-ring) {
+  width: 36px;
+  height: 36px;
+}
+
+.pl-stop.is-now .pl-mark {
+  box-shadow: 0 0 22px var(--halo);
+}
+
+.pl-stop:is(:hover, [aria-selected="true"]) .pl-mark {
+  border-radius: 50%;
+}
+
+.pl-stop[aria-selected="true"] .pl-mark {
+  border-color: var(--label);
+}
+
+.pl-stop:focus-visible .pl-mark {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The time left on the chosen one, before the next takes its turn. */
+.is-timed .pl-stop[aria-selected="true"] .pl-mark { border-color: var(--line-strong); }
+
+.pl-ring {
+  position: absolute;
+  inset: -1px;
+  transform: rotate(-90deg);
+}
+
+.pl-ring circle {
+  fill: none;
+  stroke: var(--label);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  animation: pl-ring 6s linear both paused;
+}
+
+.is-running .pl-ring circle { animation-play-state: running; }
+
+@keyframes pl-ring {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Down from the chosen one to its card. */
+.pl-stop[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 0.5px);
+  height: 28px;
+  border-left: 1px solid var(--label);
+}
+
+.pm-awake { opacity: 0; }
+.pl-stop:is(:hover, [aria-selected="true"]) .pm-awake { opacity: 1; }
+.pl-stop:is(:hover, [aria-selected="true"]) .pm-asleep { opacity: 0; }
+
+/* ── The card under the line: one frame and one set of text sizes for every section ── */
+.sl-card {
+  display: grid;
+  min-height: var(--card-h);
+  border: 1px solid var(--label);
+  border-radius: var(--r-box);
+  box-shadow: 0 0 40px -8px var(--halo);
+}
+
+.sl-about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--card-pad);
+}
+
+.sl-title {
+  margin-top: 10px;
+  font-size: var(--card-title);
+  font-weight: 300;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.sl-sub { margin-top: 8px; font-size: 16px; font-weight: 400; line-height: 1.5; color: var(--label); }
+.sl-text { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--label-2); }
+
+/* What is newly chosen drifts in, the same way in every section. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.sl-card.is-on, .cm-card, .pl-stage .gal-card) > *,
+  .sl-in { animation: sl-in 520ms var(--ease-out); }
+}
+
+@keyframes sl-in {
+  from { opacity: 0; transform: translateX(16px); }
+}
+
+/* What can be done or was used sits at the foot, wherever the words end. */
+.sl-foot { margin-top: auto; padding-top: 24px; }
+
+@media (max-width: 820px) {
+  .pl { --mark: 48px; margin-inline: -8px; }
+  .pl-name { font-size: 11px; padding-inline: 2px; }
+  .pl-name small { font-size: 9.5px; letter-spacing: 0.02em; }
+  .pl-mark svg:not(.pl-ring) { width: 22px; height: 22px; }
+  #stop-guild .pl-mark svg:not(.pl-ring) { width: 29px; height: 29px; }
+}

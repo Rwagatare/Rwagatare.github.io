@@ -1,5 +1,5 @@
 import { profile } from '../data/profile';
-import { GitHubIcon, LinkedInIcon, ArrowUpRight } from './Icons';
+import { GitHubIcon, LinkedInIcon, ArrowUpRight, ChevronDown } from './Icons';
 import './Hero.css';
 
 const Hero = () => {
@@ -17,15 +17,12 @@ const Hero = () => {
 
                         <h1 className="hero-name">{profile.name}</h1>
                         <p className="hero-statement">
-                            I build AI <span className="mark">people actually use</span>, and interfaces that show their work.
-                        </p>
-                        <p className="hero-lede">
-                            Teachers on WhatsApp. Classrooms in Rwanda. <span className="hero-lede-now">Now, agents at Rivetfields.</span>
+                            I build AI <span className="mark">people actually use</span>.
                         </p>
 
                         <div className="hero-cta">
                             <a href={profile.resume} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">Résumé</a>
-                            <span className="hero-social">
+                            <span className="social-links">
                                 <a href={profile.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GitHubIcon /></a>
                                 <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedInIcon /></a>
                             </span>
@@ -44,15 +41,14 @@ const Hero = () => {
                             fetchPriority="high"
                         />
                         <figcaption className="glass">
-                            <span>Kigali</span>
-                            <span aria-hidden="true">→</span>
-                            <span>Santa Barbara</span>
-                            <span aria-hidden="true">→</span>
-                            <span>Boston</span>
+                            {['Kigali', '→', 'Santa Barbara', '→', 'Boston'].map((part, i) => (
+                                <span key={i} style={{ '--i': i }} aria-hidden={part === '→' || undefined}>{part}</span>
+                            ))}
                         </figcaption>
                     </figure>
                 </div>
             </div>
+            <a className="hero-more" href="#work" aria-label="See my work"><ChevronDown size={18} /></a>
         </section>
     );
 };

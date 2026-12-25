@@ -1,0 +1,72 @@
+/* ── Reading: a theme's shelf and the chosen book, on one card under the line (StopLine.css) ── */
+.beyond-panel { display: grid; }
+.beyond-pane { grid-area: 1 / 1; min-width: 0; }
+
+.bk { display: block; height: auto; }
+
+.bk-card { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); }
+
+.bk-row {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 22px 18px;
+  align-content: center;
+  padding: var(--card-pad);
+  border-right: 1px solid var(--line);
+}
+
+.bk-pick {
+  display: block;
+  width: 100%;
+  opacity: 0.62;
+  transition: opacity var(--dur-fast), transform 260ms var(--ease-out);
+}
+
+.bk-pick:is(:hover, [aria-pressed="true"]) { opacity: 1; }
+.bk-pick[aria-pressed="true"] { transform: translateY(-4px); }
+
+.bk-pick[aria-pressed="true"] .bk-cover {
+  box-shadow: inset 3px 0 0 rgba(0, 0, 0, 0.18), 0 0 0 1px var(--bg), 0 0 0 2px var(--label), 0 0 24px var(--halo);
+}
+
+/* The time left on this book, under its cover. */
+.bk-pick { position: relative; }
+.bk-time {
+  position: absolute;
+  inset: auto 0 -10px;
+  height: 2px;
+  background: var(--label);
+  transform-origin: left;
+  animation: bk-time 6s linear both paused;
+}
+.is-running .bk-time { animation-play-state: running; }
+@keyframes bk-time { from { transform: scaleX(0); } }
+
+.bk-row .bk-typecover { padding: 10px 9px; overflow: hidden; }
+.bk-row .bk-typecover strong { font-size: 11px; }
+.bk-row .bk-typecover em { font-size: 9px; }
+
+.bk-ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+}
+
+.bk-ways .bk-open { height: 36px; margin: 0; padding: 0 16px; font-size: 12px; }
+.bk-ways .bk-open:hover { border-radius: var(--r-box); }
+
+@media (max-width: 820px) {
+  .beyond-pane:not(.is-active) { display: none; }
+  .bk-card { grid-template-columns: minmax(0, 1fr); }
+  .bk-row { gap: 12px 10px; padding: var(--card-pad); border-right: 0; border-bottom: 1px solid var(--line); }
+  .bk-row .bk-typecover { padding: 6px 5px; }
+  .bk-row .bk-typecover strong { font-size: 7.5px; }
+  .bk-row .bk-typecover em { display: none; }
+  /* Room for the longest book, so the page holds still as they take turns. */
+  .bk-about { min-height: 320px; }
+}
+
+@media (max-width: 380px) {
+  .bk-about { min-height: 346px; }
+}
